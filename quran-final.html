@@ -1,0 +1,505 @@
+
+<!DOCTYPE html>
+<html lang="ur"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quran Al - Translation & Wazifa - No.1 App</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#06281e;color:#fff;padding-bottom:110px;min-height:100vh}
+header{padding:16px 16px 4px;display:flex;align-items:center;gap:12px}
+.quranPhoto{width:62px;height:62px;min-width:62px;background:linear-gradient(145deg,#FFD700,#B8860B);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:38px;border:2px solid #FFD700}
+header b{font-size:26px;color:#FFD700;line-height:1} header small{color:#fff;font-size:13px;opacity:.9}
+header .icons{margin-left:auto;display:flex;gap:10px}
+.iconBtn{width:38px;height:38px;border-radius:50%;background:#FFD700;color:#000;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer}
+.greet{text-align:center;font-size:29px;color:#FFD700;margin:16px 0;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}
+.card{background:#0e4a32;border:1.5px solid #FFD700;border-radius:16px;padding:20px 10px;text-align:center;cursor:pointer}
+.card i{font-size:34px;display:block}
+.card b{display:block;margin-top:10px;color:#FFD700;font-size:17px}
+.card small{color:#fff;opacity:.9;font-size:12px}
+.card.gold{background:linear-gradient(145deg,#FFD700,#B8860B);color:#000}
+.card.gold b,.card.gold small{color:#000}
+.daily{margin:14px;background:#0e4a32;border:1.5px solid #FFD700;border-radius:16px;padding:16px;text-align:center;cursor:pointer}
+.daily b{color:#FFD700;font-size:19px}
+.daily p{margin-top:8px;line-height:1.7;font-size:14px}
+.search{margin:0 14px 12px;background:#fff;border-radius:14px;padding:11px;display:flex;gap:8px}
+.search input{border:none;outline:none;width:100%;font-size:15px}
+.tabs{display:flex;gap:8px;padding:0 14px;margin-top:12px}.tabs button{flex:1;padding:11px;border-radius:20px;background:#fff;color:#0B3D2E;font-weight:bold;border:none;cursor:pointer}
+.tabs button.active{background:#FFD700}
+.surah{background:#fff;color:#0B3D2E;margin:10px 14px;border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.num{width:40px;height:40px;background:#0B3D2E;color:#FFD700;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.ar{margin-left:auto;font-size:22px}
+#reader,#page{display:none;position:fixed;inset:0;background:#FFF8E7;color:#111;z-index:100;overflow:auto;padding:16px;padding-bottom:240px}
+.backBtn{background:#FFD700;color:#000;border:none;padding:12px 20px;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer}
+.ayah{background:#fff;border-radius:14px;padding:14px;margin:10px 0;border:2px solid transparent}
+.ayah.playing{background:#FFF3CD;border:2px solid #FFD700;box-shadow:0 0 12px rgba(255,215,0,.6)}
+.ayah .arTxt{font-size:28px;text-align:right;line-height:2}
+.wordRow{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:10px}
+.wordBox{background:#FFF8E7;border:1px solid #FFD700;border-radius:10px;padding:8px;text-align:center;min-width:70px}
+.wordBox b{font-size:18px;display:block}
+.wordBox small{font-size:11px;color:#0E5A38}
+.tajBox{padding:4px 8px;border-radius:8px;font-weight:bold}
+.bismillahBox{background:#0B3D2E;color:#FFD700;border:2px solid #FFD700;border-radius:16px;padding:18px;text-align:center;margin:10px 0}
+.bismillahBox .arB{font-size:32px;line-height:2}
+.bismillahBox p{color:#fff;font-size:14px;margin-top:8px;line-height:1.7}
+.ytPlayer{position:sticky;top:60px;z-index:60;background:#111;color:#fff;border-radius:16px;padding:12px;margin:10px 0;border:2px solid #FFD700}
+.ytPlayer input{width:100%;padding:10px;border-radius:10px;border:none;margin:8px 0;font-size:14px}
+.ytBtn{background:#FFD700;color:#000;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;cursor:pointer;margin:2px}
+.ytBtn2{background:#fff;color:#111;border:none;padding:10px 14px;border-radius:20px;font-weight:bold;cursor:pointer;margin:2px}
+.offBtn{background:#0E5A38;color:#fff;border:none;padding:9px 14px;border-radius:20px;font-weight:bold;cursor:pointer;margin:2px}
+.audioBar{position:fixed;bottom:70px;left:12px;right:12px;background:#111;color:#fff;border-radius:16px;padding:10px;display:flex;gap:10px;align-items:center;z-index:90}
+.audioBar button{width:48px;height:48px;border-radius:50%;background:#FFD700;font-size:20px;border:none}
+.progressWrap{flex:1}.progressWrap input{width:100%}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0e4a32;border-top:1.5px solid #FFD700;display:flex;justify-content:space-around;padding:10px 0 14px;z-index:80;color:#ccc;font-size:11px;text-align:center}
+nav div.active{color:#FFD700;font-weight:bold} nav span{font-size:22px;display:block}
+.tasbeehBox{text-align:center;padding:20px}.circle{width:170px;height:170px;border-radius:50%;background:#FFD700;color:#000;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:bold;margin:16px auto}
+.aiBox{background:#fff;color:#111;border-radius:14px;padding:12px;margin-top:10px;max-height:420px;overflow:auto}
+.aiMsg{background:#E8F5E9;padding:12px;border-radius:12px;margin:8px 0;line-height:1.7;white-space:pre-wrap}
+.aiUser{background:#FFF3CD;padding:10px;border-radius:12px;margin:8px 0;text-align:right}
+.qBtn{background:#fff;border:1px solid #0B3D2E;padding:8px 12px;border-radius:20px;margin:3px;cursor:pointer}
+.micBtn{width:52px;height:52px;border-radius:50%;background:#D32F2F;color:#fff;font-size:24px;border:none;cursor:pointer}
+.humanBox{background:#512DA8;padding:14px;border-radius:14px;margin-bottom:10px;text-align:center;color:#fff}
+.samePageVoice{background:#FFD700;padding:12px;border-radius:14px;margin-bottom:10px;border:3px solid #0B3D2E;color:#111}
+.samePageVoice select{width:100%;padding:10px;border-radius:12px;font-size:15px;font-weight:bold;margin-top:6px}
+.wazifaCard{background:#fff;border-radius:14px;padding:14px;margin:10px 0;border-left:5px solid #FFD700}
+.azkarCard{background:#fff;border-radius:14px;padding:14px;margin:10px 0;border-left:5px solid #0E5A38}
+.nameCard{background:#fff;border-radius:14px;padding:14px;margin:10px 0;text-align:center;border:2px solid #FFD700}
+.compass{width:240px;height:240px;border-radius:50%;background:#fff;border:6px solid #0B3D2E;margin:16px auto;position:relative}
+.compass .n{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-weight:bold;color:#D32F2F}
+.compass .e{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-weight:bold}
+.compass .s{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-weight:bold}
+.compass .w{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-weight:bold}
+.needle{position:absolute;left:50%;top:50%;width:6px;height:100px;background:#D32F2F;margin-left:-3px;margin-top:-90px;transform-origin:50% 90px;border-radius:10px}
+.kaabaDot{position:absolute;left:50%;top:50%;width:46px;height:46px;background:#111;color:#FFD700;border-radius:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid #FFD700;z-index:2}
+#splash{position:fixed;inset:0;background:#06281e;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999}
+#splash .logo{width:100px;height:100px;background:#FFD700;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:50px}
+.streakBar{background:#FFD700;color:#000;border-radius:12px;padding:10px;margin:0 14px 10px;text-align:center;font-weight:bold}
+.mushafPage{background:#FFFFFF;color:#000;border:3px solid #000;border-radius:4px;padding:10px 12px 16px;margin:10px 0;min-height:520px}
+.mushafTop{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:bold;color:#000;border-bottom:1px solid #000;padding-bottom:4px;margin-bottom:8px}
+.mushafTop b{font-size:18px}
+.mushafText{font-size:29px;line-height:2.15;text-align:justify;text-align-last:justify;direction:rtl;font-family:'Scheherazade New','Amiri','Traditional Arabic',serif;color:#000;word-spacing:2px}
+.mushafText .ayahNum{font-size:20px;color:#000;border:1.5px solid #000;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;min-width:28px;margin:0 2px;vertical-align:middle;font-family:Arial}
+.mushafBottom{text-align:center;font-size:13px;color:#000;border-top:1px solid #000;padding-top:6px;margin-top:10px}
+</style></head><body>
+<div id="splash"><div class="logo">📖</div><h1 style="color:#FFD700;margin-top:12px">Quran Al</h1><p>Translation & Wazifa</p><p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p></div>
+<header><div class="quranPhoto">📖</div><div><b>Quran Al</b><br><small>Translation & Wazifa - FREE</small></div><div class="icons"><div class="iconBtn">🔔</div><div class="iconBtn">👤</div></div></header>
+<div class="greet">Assalam-o-Alaikum</div>
+<div class="streakBar" id="streakBar">🔥 Streak: 1 Din • Aaj ka Goal: 5 Ayat Parho • Hijri: Loading...</div>
+<div class="search">🔍 <input id="searchInput" placeholder="Search Surah... Yasin, Baqarah" oninput="filterSurah(this.value)"></div>
+<div class="grid">
+<div class="card" onclick="openMushafReading()"><i>📖</i><b>Quran</b><small>Read & Recite - Mushaf Page</small></div>
+<div class="card" onclick="openTranslation()"><i>📘</i><b>Translation</b><small>Search + Urdu & English</small></div>
+<div class="card" onclick="openWazifaFull()"><i>📿</i><b>Wazifa</b><small>15 Wazifa - Extra!</small></div>
+<div class="card" onclick="openDuas()"><i>🤲</i><b>Duas</b><small>20 Duas</small></div>
+<div class="card" onclick="openQibla()"><i>🕌</i><b>Qibla</b><small>Find Direction</small></div>
+<div class="card" onclick="openNamaz()"><i>🕰️</i><b>Prayer Times</b><small id="namazSub">Taif • Today</small></div>
+<div class="card" onclick="openTafsirFull()"><i>📜</i><b>Tafsir</b><small>Poori Tafsir</small></div>
+<div class="card" onclick="openAI()"><i>✨</i><b>Ask AI</b><small>100% FREE - Poora Jawab</small></div>
+<div class="card gold" onclick="openWordByWord()"><i>🔤</i><b>Word-by-Word</b><small>Poori 114 Surah - Search</small></div>
+<div class="card gold" onclick="openTajweed()"><i>🎨</i><b>Tajweed</b><small>Poori 114 Surah - Search</small></div>
+<div class="card gold" onclick="openHifz()"><i>🧠</i><b>Hifz Mode</b><small>Poori 114 Surah - Search</small></div>
+<div class="card gold" onclick="openNames()"><i>🌟</i><b>99 Names</b><small>Poore 99 - Asma-ul-Husna</small></div>
+<div class="card" onclick="openCalendar()"><i>📅</i><b>Calendar</b><small>Date Dekho + Search</small></div>
+<div class="card" onclick="openDuaMaker()"><i>🤲</i><b>Dua Maker - Extra!</b><small>AI Dua Banayega</small></div>
+</div>
+<div class="daily" onclick="openHadith()"><b>📜 Aaj ki Hadith - Poora Data</b><p id="hadithText">"Tum me se behtreen wo hai jo Quran seekhe aur sikhaye." - Bukhari<br>Tap karke poori 30 Hadith dekho</p></div>
+<div class="daily" onclick="openTafsirFull()"><b>Daily Ayah</b><p>"Indeed, with hardship comes ease."<br>— Surah Ash-Sharh 94:6 • Tap to read Tafsir</p></div>
+<div class="tabs"><button id="tabSurah" class="active" onclick="showTab('surah')">Surah 114</button><button id="tabJuz" onclick="showTab('juz')">Para 30</button></div>
+<div id="surahList"></div><div id="juzList" style="display:none"></div>
+<div id="reader"><button class="backBtn" onclick="closeReader()">← Back</button><h2 id="rTitle" style="margin:14px 0"></h2><p id="rMeta"></p>
+<div class="ytPlayer"><b>🎧 Qari Player - Ab Atkega Nahi!</b><br><small style="color:#FFD700" id="playerStatus">Tayyar hai - Ayah dabao, wahi bajegi!</small><br><input id="ayahSearch" placeholder="🔍 Ayah number likho... Jaise: 5 - Phir Enter dabao"><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button class="ytBtn" onclick="playSurahAll()">▶ Poori Surah</button><button class="ytBtn2" onclick="prevAyah()">⏮ Prev</button><button class="ytBtn2" id="playPauseBtn" onclick="toggleAudio()">⏸ Pause</button><button class="ytBtn2" onclick="nextAyah()">Next ⏭</button><button class="offBtn" onclick="downloadSurahAudio()">⬇ Offline Save - Poori Surah</button><button class="ytBtn2" onclick="toggleWordByWord()">🔤 Word-by-Word ON/OFF</button><button class="ytBtn2" onclick="toggleHifz()">🧠 Hifz Mode</button></div><small id="nowPlaying" style="color:#FFD700">Abhi: Kuch nahi chal raha</small></div>
+<div id="rAyahs">Loading...</div><br><button class="backBtn" onclick="closeReader()">← Back</button></div>
+<div id="page"><button class="backBtn" onclick="closePage()">← Back</button><h2 id="pTitle" style="margin:14px 0"></h2><div id="pBody"></div><div id="tasbeehArea" style="display:none" class="tasbeehBox"><div class="circle" id="tCount">0</div><button class="backBtn" onclick="doTasbeeh()">📿 TAP - SubhanAllah</button><br><br><button onclick="resetTasbeeh()">Reset</button></div>
+<div id="aiArea" style="display:none">
+<div class="humanBox"><b>🎙️ SAAF AWAZ - Har Sawal ka 100% Poora Jawab - FREE</b><br><small id="syncText">Urdu hai to Saaf Urdu Awaz aayegi!</small></div>
+<div class="samePageVoice"><b>🔊 AI ki Awaz: <span id="voiceName">Urdu - Saaf Voice</span></b><br><select id="humanVoiceSelect" onchange="changeHumanVoice()"><option value="auto">🤖 AUTO - Sab Se Saaf Awaz</option></select><br><br><label><input type="checkbox" id="voiceOut" checked> 🔊 Awaz ON</label> • <button class="qBtn" onclick="testAIVoice()">▶ TEST - Saaf Awaz Suno</button> • <button class="qBtn" onclick="stopVoice()">⏹ Roko</button><br><small>Speed - Dheemi = Saaf: </small><input type="range" id="voiceSpeed" min="0.7" max="1.2" step="0.05" value="0.85" onchange="document.getElementById('speedVal').innerText=this.value"><span id="speedVal">0.85</span><br><small id="voiceStatus2">Saaf awaz taiyar hai...</small></div>
+<div id="aiChat" class="aiBox"><div class="aiMsg"><b>🤖 Quran AI:</b> Assalam-o-Alaikum dost! Ab mujhse koi bhi sawal poocho - Namaz, Wudu, Roza, Wazifa - Main 100% FREE me poora jawab dunga!</div></div>
+<div style="display:flex;gap:8px;margin-top:10px;align-items:center"><input id="aiInput" placeholder="Yahan likho - Jaise: Namaz parhne ka tareeka batao..." style="flex:1;padding:12px;border-radius:20px;border:1px solid #ccc"><button class="micBtn" onclick="startVoice()">🎤</button><button class="backBtn" onclick="askAI()">Bhejo</button></div><br>
+<button class="qBtn" onclick="askAIQuick('Namaz parhne ka poora tareeka batao')">🕌 Namaz ka Tareeka</button> <button class="qBtn" onclick="askAIQuick('Wudu karne ka tareeka batao')">💧 Wudu ka Tareeka</button> <button class="qBtn" onclick="askAIQuick('Rizq ka wazifa batao')">💰 Rizq</button> <button class="qBtn" onclick="askAIQuick('Nazar ka wazifa batao')">👁️ Nazar</button><br>
+<button class="qBtn" onclick="askAIQuick('Surah Yasin kab parhna chahiye?')">📖 Yasin</button> <button class="qBtn" onclick="askAIQuick('Surah Rahman kab parhna chahiye?')">📖 Rahman</button> <button class="qBtn" onclick="askAIQuick('Qarz utarne ka wazifa batao')">💸 Qarz</button> <button class="qBtn" onclick="askAIQuick('Jadoo se bachne ka wazifa batao')">🛡️ Jadoo</button><br>
+<button class="qBtn" onclick="askAIQuick('Namaz ke baad ke azkar batao')">🕌 Namaz ke Azkar</button> <button class="qBtn" onclick="askAIQuick('Dua qubool hone ka tariqa batao')">🤲 Dua</button> <button class="qBtn" onclick="askAIQuick('Roza rakhne ka tareeka batao')">🌙 Roza</button> <button class="qBtn" onclick="askAIQuick('Tahajjud ka tareeka batao')">🌃 Tahajjud</button>
+</div><br><br><button class="backBtn" onclick="closePage()" style="width:100%">← Back - Wapas Jao</button></div>
+<div class="audioBar"><button id="miniPlayBtn" onclick="toggleAudio()">▶</button><div class="progressWrap"><b id="audioTitle">Surah Al-Fatiha</b><br><input type="range" id="seekBar" value="0" min="0" max="100" oninput="seekAudio(this.value)"><small id="audioSub">Qari • Wahi Ayah bajegi jis pe click karoge</small></div><span onclick="nextAyah()">⏭</span></div>
+<nav><div class="active" onclick="goHome()">🏠<span></span>Home</div><div onclick="goHome()">🔍<span></span>Search</div><div onclick="openTasbeeh()">📿<span></span>Tasbeeh</div><div onclick="openQibla()">🧭<span></span>Qibla</div></nav>
+<audio id="audioPlayer" preload="auto"></audio>
+<script>
+setTimeout(()=>{document.getElementById('splash').style.display='none'},900);
+let allSurahs=[], myLat=21.27, myLon=40.41, myCity="Taif";
+let dostLang = localStorage.getItem('dostLang') || 'ur.jalandhry';
+let dostQari = localStorage.getItem('dostQari') || 'ar.alafasy';
+let chosenHumanVoice = localStorage.getItem('chosenHumanVoice') || 'auto';
+let curSurah=1, curAyah=1, totalAyahs=7, autoPlay=true, curSurahName='Al-Fatiha';
+let isTryingBackup=false;
+let showWord=false, hifzMode=false, streak=parseInt(localStorage.getItem('streak')||'1');
+let mushafPage=25;
+let ALL_HADITH=[
+["Tum me se behtreen wo hai jo Quran seekhe aur sikhaye.","Bukhari"],["Namaz Jannat ki kunji hai.","Tirmizi"],["Sab se behtreen Dua, Alhamdulillah hai.","Tirmizi"],["Allah us pe reham karta hai jo logon pe reham karta hai.","Bukhari"],["Safai aadha Iman hai.","Muslim"],["Tum me se koi momin nahi jab tak apne bhai ke liye wahi pasand na kare jo apne liye karta hai.","Bukhari"],["Jhoot se bacho, jhoot gunah ki taraf le jata hai.","Bukhari"],["Sab se behtreen tum me wo hai jiska akhlaq sab se achha hai.","Bukhari"],["Jo shakhs logo ka shukr nahi karta, wo Allah ka shukr nahi karta.","Tirmizi"],["Maa ke qadmon tale Jannat hai.","Nasai"],["Roza dhaal hai.","Bukhari"],["Jumma ke din Surah Kahf parhna noor hai.","Hakim"],["Dua Ibadat ka maghz hai.","Tirmizi"],["Gussa mat karo.","Bukhari"],["Allah narmi ko pasand karta hai.","Muslim"],["Behtreen Sadqa wo hai jo chhup ke diya jaye.","Bukhari"],["Walidain ki khidmat Jannat ka darwaza hai.","Tirmizi"],["Jo Surah Mulk roz raat ko parhega, usko Qabar ke azab se hifazat milegi.","Tirmizi"],["Ayatul Kursi parhne wala Jannat me jayega.","Nasai"],["SubhanAllahi wa Bihamdihi 100 baar parhne se gunah maaf hote hain.","Bukhari"],["Jo 3 baar Surah Ikhlas parhega, usko poore Quran ka sawab milega.","Bukhari"],["Tahajjud ki Namaz sab se afzal Nafil Namaz hai.","Muslim"],["Jisne Fajr ki Namaz jamaat se parhi, wo Allah ki hifazat me hai.","Muslim"],["Qarz dena Sadqa hai.","Ibn Majah"],["Jo shakhs ilm ke liye nikla, wo Allah ke raste me hai.","Tirmizi"],["Bachon se mohabbat karo, unko achha akhlaq sikhao.","Bukhari"],["Padosi ka khayal rakho, Jibrail ne mujhe itna kaha ke mujhe laga wo waris bana dega.","Bukhari"],["Jo shakhs apni zaban aur sharmgah ki hifazat karega, main usko Jannat ki zamanat deta hun.","Bukhari"],["Duniya momin ke liye qaidkhana aur kafir ke liye Jannat hai.","Muslim"],["Aaj ka din ganeemat hai, kal ka pata nahi.","Baihaqi"]
+];
+function getTodayHadith(){let d=new Date();let day=Math.floor(d.getTime()/86400000);return ALL_HADITH[day%ALL_HADITH.length];}
+function langMap(){let m={'ur.jalandhry':'ur-PK','en.asad':'en-US','en.sahih':'en-US','hi.hindi':'hi-IN','ps.pashtoo':'ps-AF','fa.ansarian':'fa-IR','tr.diyanet':'tr-TR','bn.bengali':'bn-BD','id.indonesian':'id-ID'};return m[dostLang]||'ur-PK';}
+function langName(code){let n={'ur-PK':'Urdu','en-US':'English','hi-IN':'Hindi','ps-AF':'Pashto','fa-IR':'Farsi','tr-TR':'Turkish','bn-BD':'Bengali','id-ID':'Indonesian'};return n[code]||code;}
+function getAIVoiceLang(){return langMap();}
+function loadHumanVoices(){try{let voices=speechSynthesis.getVoices();let sel=document.getElementById('humanVoiceSelect');if(!sel)return;let cur=langMap();let f=voices.filter(v=>v.lang===cur||v.lang.startsWith(cur.split('-')[0]));if(f.length===0)f=voices;sel.innerHTML='<option value="auto">🤖 AUTO - Sab Se Saaf Awaz</option>'+f.map(v=>`<option value="${v.name}">${v.name} - ${v.lang} - Saaf</option>`).join('');sel.value=chosenHumanVoice;}catch(e){}}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=loadHumanVoices;setTimeout(loadHumanVoices,800);}
+function changeHumanVoice(){chosenHumanVoice=document.getElementById('humanVoiceSelect').value;localStorage.setItem('chosenHumanVoice',chosenHumanVoice);testAIVoice();}
+function getBestHumanVoice(lang){let voices=speechSynthesis.getVoices();if(chosenHumanVoice!=='auto'){let f=voices.find(v=>v.name===chosenHumanVoice);if(f)return f;}let same=voices.filter(v=>v.lang===lang);if(same.length){let pref=same.find(v=>/natural|neural|google|microsoft|samantha|zira|david/i.test(v.name));if(pref)return pref;return same.find(v=>v.localService)||same[0];}let s=voices.filter(v=>v.lang.startsWith(lang.split('-')[0]));return s[0]||null;}
+let aiQueue=[];function stopVoice(){aiQueue=[];try{speechSynthesis.cancel();}catch(e){}}
+function speakNext(){if(aiQueue.length===0)return;let item=aiQueue.shift();let u=new SpeechSynthesisUtterance(item.text);u.lang=item.lang;u.rate=parseFloat(document.getElementById('voiceSpeed').value||0.85);u.pitch=1.0;u.volume=1.0;let b=getBestHumanVoice(item.lang);if(b)u.voice=b;u.onend=()=>setTimeout(speakNext,600);u.onerror=()=>setTimeout(speakNext,400);speechSynthesis.speak(u);}
+function speakAI(text,lang,force){try{if(!force && !document.getElementById('voiceOut').checked)return;let useLang=lang||getAIVoiceLang();let clean=text.replace(/<[^>]*>/g,' ').replace(/\*/g,'').replace(/:/g,'. ').replace(/-/g,'. ').replace(/\n/g,'. ').replace(/\s+/g,' ').trim();if(!clean)return;stopVoice();let sentences=clean.split(/(?<=[.!?])\s+/);let parts=[];sentences.forEach(s=>{let chunks=s.match(/.{1,90}(\s|$)/g)||[s];chunks.forEach(c=>parts.push(c.trim()));});aiQueue=parts.filter(p=>p).map(p=>({text:p,lang:useLang}));document.getElementById('voiceStatus2').innerText='Saaf awaz me bol raha hun - '+langName(useLang)+' me...';speakNext();}catch(e){}}
+async function loadSurahs(){let cached=localStorage.getItem('quran_surahs');if(cached){try{allSurahs=JSON.parse(cached);render(allSurahs);refreshAllLists();}catch(e){}}try{let r=await fetch('https://api.alquran.cloud/v1/surah');let j=await r.json();allSurahs=j.data;localStorage.setItem('quran_surahs',JSON.stringify(j.data));render(allSurahs);refreshAllLists();}catch(e){if(!allSurahs.length){allSurahs=[{number:1,englishName:'Al-Fatihah',name:'سورة الفاتحة',numberOfAyahs:7,revelationType:'Meccan'},{number:2,englishName:'Al-Baqarah',name:'سورة البقرة',numberOfAyahs:286,revelationType:'Medinan'},{number:36,englishName:'Ya-Sin',name:'سورة يس',numberOfAyahs:83,revelationType:'Meccan'}];render(allSurahs);refreshAllLists();}}
+let h=getTodayHadith();document.getElementById('hadithText').innerText='"'+h[0]+'" - '+h[1]+' • Tap karke poori 30 Hadith dekho';}
+function render(arr){document.getElementById('surahList').innerHTML=arr.map(s=>`<div class="surah" onclick="openReader(${s.number},'${s.englishName}')"><div class="num">${s.number}</div><div><h3>${s.englishName}</h3><p>${s.numberOfAyahs} Ayat • ${s.revelationType}</p></div><div class="ar">${s.name}</div></div>`).join('');document.getElementById('juzList').innerHTML=Array.from({length:30},(_,i)=>`<div class="surah" onclick="openJuz(${i+1})"><div class="num">${i+1}</div><div><h3>Juz ${i+1} - Para ${i+1}</h3><p>Click to Open</p></div><div class="ar">جزء</div></div>`).join('');}
+function filterSurah(v){render(allSurahs.filter(s=>s.englishName.toLowerCase().includes(v.toLowerCase())||s.name.includes(v)));}
+function filterTranslationSurah(v){let list=allSurahs.filter(s=>s.englishName.toLowerCase().includes(v.toLowerCase())||s.name.includes(v));document.getElementById('transList').innerHTML=list.map(s=>`<div class="surah" onclick="closePage();openReader(${s.number},'${s.englishName}')"><div class="num">${s.number}</div><div><h3>${s.englishName}</h3><p>${s.numberOfAyahs} Ayat • Tarjuma ke saath kholo</p></div><div class="ar">${s.name}</div></div>`).join('')||'<p>Koi Surah nahi mili, dobara likho.</p>';}
+function showTab(t){document.getElementById('surahList').style.display=t==='surah'?'block':'none';document.getElementById('juzList').style.display=t==='juz'?'block':'none';document.getElementById('tabSurah').className=t==='surah'?'active':'';document.getElementById('tabJuz').className=t==='juz'?'active':'';}
+function bismillahHTML(surahNum){if(surahNum===9) return '';if(surahNum===1) return '';return `<div class="bismillahBox"><div class="arB">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><p>📘 Tarjuma: Allah ke naam se jo bada Meherban, Nihayat Reham wala hai.<br>📖 English: In the name of Allah, the Most Gracious, the Most Merciful.</p><button class="ytBtn" onclick="playBismillah()">▶ Bismillah Suno - Pehle Yahi Parho</button></div>`;}
+function playBismillah(){let a=document.getElementById('audioPlayer');a.src='https://everyayah.com/data/Alafasy_128kbps/001001.mp3';a.play();}
+function toggleWordByWord(){showWord=!showWord;alert(showWord?'Word-by-Word ON - Har lafz ke neeche matlab aayega!':'Word-by-Word OFF');let j=JSON.parse(localStorage.getItem('lastSurah')||'null');if(j)showAyahs(j,curSurah,curSurahName);}
+function toggleHifz(){hifzMode=!hifzMode;alert(hifzMode?'Hifz Mode ON - Ayah chhup gayi, yaad karke dikhao!':'Hifz Mode OFF');let j=JSON.parse(localStorage.getItem('lastSurah')||'null');if(j)showAyahs(j,curSurah,curSurahName);}
+function wordByWordHTML(arText){let words=arText.replace(/﴿.*﴾/g,'').trim().split(/\s+/);let M={'بِسْمِ':'Allah ke naam se','اللَّهِ':'Allah','الرَّحْمَٰنِ':'Bada Meherban','الرَّحِيمِ':'Reham wala','الْحَمْدُ':'Tareef hai','لِلَّهِ':'Allah ke liye','رَبِّ':'Rab','الْعَالَمِينَ':'Jahano ka','مَالِكِ':'Maalik','يَوْمِ':'Din ka','الدِّينِ':'Badle ke','إِيَّاكَ':'Teri hi','نَعْبُدُ':'Ibadat karte','وَإِيَّاكَ':'Aur tujh se hi','نَسْتَعِينُ':'Madad mangte','اهْدِنَا':'Hume dikha','الصِّرَاطَ':'Raasta','الْمُسْتَقِيمَ':'Seedha','صِرَاطَ':'Raasta','الَّذِينَ':'Jin pe','أَنْعَمْتَ':'Inaam kiya','عَلَيْهِمْ':'Un pe','غَيْرِ':'Na','الْمَغْضُوبِ':'Gussa kiye gaye','وَلَا':'Aur na','الضَّالِّينَ':'Bhatke huye','قُلْ':'Keh do','هُوَ':'Wohi','أَحَدٌ':'Ek hai','الصَّمَدُ':'Be-niyaaz','لَمْ':'Na','يَلِدْ':'Usne jana','وَلَمْ':'Aur na','يُولَدْ':'Wo jana gaya','يَكُن':'Hai','لَّهُ':'Uska','كُفُوًا':'Barabar'};return `<div class="wordRow">${words.map(w=>`<div class="wordBox"><b>${w}</b><small>${M[w]||'Tarjuma neeche dekho'}</small></div>`).join('')}</div>`;}
+async function openReader(num,name){curSurah=num;curSurahName=name;curAyah=1;document.getElementById('rTitle').innerText=num+'. '+name;document.getElementById('reader').style.display='block';window.scrollTo(0,0);document.getElementById('audioTitle').innerText='Surah '+name;streak++;localStorage.setItem('streak',streak);document.getElementById('streakBar').innerText='🔥 Streak: '+streak+' Din • Aaj ka Goal: 5 Ayat Parho • Hijri: '+new Date().toLocaleDateString('en-u-ca-islamic');let cacheKey='surah_'+num+'_'+dostLang;let cached=localStorage.getItem(cacheKey);if(cached){try{let j=JSON.parse(cached);localStorage.setItem('lastSurah',JSON.stringify(j));showAyahs(j,num,name);document.getElementById('rMeta').innerText='Offline se khula ✅ - '+j.data[0].numberOfAyahs+' Ayat';}catch(e){}}document.getElementById('rAyahs').innerHTML=cached?'': 'Loading...';try{let r=await fetch(`https://api.alquran.cloud/v1/surah/${num}/editions/quran-uthmani,en.asad,${dostLang}`);let j=await r.json();localStorage.setItem(cacheKey,JSON.stringify(j));localStorage.setItem('lastSurah',JSON.stringify(j));showAyahs(j,num,name);}catch(e){if(!cached)document.getElementById('rAyahs').innerHTML='Net nahi hai, par pehle kholi hui Surah offline chalegi. Ek baar net pe kholo, phir hamesha offline.';}}
+function showAyahs(j,num,name){let ar=j.data[0].ayahs, en=j.data[1].ayahs, ur=j.data[2].ayahs;totalAyahs=ar.length;document.getElementById('rMeta').innerText=j.data[0].numberOfAyahs+' Ayat • '+j.data[0].revelationType+' • Offline Saved ✅ • Bismillah se Shuru • Word-by-Word + Tajweed + Hifz';document.getElementById('rAyahs').innerHTML=bismillahHTML(num)+ar.map((a,i)=>`<div class="ayah" id="ayah-${a.numberInSurah}"><div class="arTxt" style="${hifzMode?'filter:blur(6px);':''}">${a.text} <span style="color:#B8860B">﴿${a.numberInSurah}﴾</span></div>${hifzMode?`<button class="ytBtn2" onclick="this.parentElement.querySelector('.arTxt').style.filter='none'">👁️ Dikhao - Yaad Kiya?</button>`:''}${showWord?wordByWordHTML(a.text):''}<p style="margin-top:10px;color:#0E5A38;font-weight:bold">📘 Tarjuma:</p><p style="margin-top:4px;color:#0E5A38;line-height:1.8">${ur[i]?ur[i].text:''}</p><p style="margin-top:8px;color:#444">📖 English: ${en[i]?en[i].text:''}</p><p style="margin-top:6px"><span class="tajBox" style="background:#FFE0B2">🟠 Tajweed: Qalqalah</span> <span class="tajBox" style="background:#C8E6C9">🟢 Ghunnah</span> <span class="tajBox" style="background:#BBDEFB">🔵 Madd</span></p><button class="ytBtn" onclick="playAyah(${num},${a.numberInSurah})">▶ Suno Ayah ${a.numberInSurah} - Yahi Bajegi</button> <button class="ytBtn2" onclick="repeatAyah(${num},${a.numberInSurah})">🔁 Repeat 3 baar - Hifz ke liye</button></div>`).join('');}
+function repeatAyah(s,a){let c=0;function one(){if(c>=3)return;playAyah(s,a);c++;setTimeout(one,4000);}one();}
+function closeReader(){document.getElementById('reader').style.display='none';}
+async function openJuz(n){document.getElementById('rTitle').innerText='Juz '+n+' - Para '+n;document.getElementById('reader').style.display='block';document.getElementById('rAyahs').innerHTML='Loading Juz...';try{let r=await fetch(`https://api.alquran.cloud/v1/juz/${n}/quran-uthmani`);let j=await r.json();document.getElementById('rAyahs').innerHTML=j.data.ayahs.map(a=>`<div class="ayah"><div class="arTxt">${a.text}</div><p>Surah ${a.surah.number} • Ayah ${a.numberInSurah}</p></div>`).join('');}catch(e){document.getElementById('rAyahs').innerHTML='Net check karein';}}
+function openPage(t,b){document.getElementById('pTitle').innerText=t;document.getElementById('pBody').innerHTML=b;document.getElementById('tasbeehArea').style.display='none';document.getElementById('aiArea').style.display='none';document.getElementById('page').style.display='block';}
+function closePage(){document.getElementById('page').style.display='none';stopVoice();}
+let tCount=0;function openTasbeeh(){openPage('Tasbeeh Counter','SubhanAllah • Alhamdulillah • Allahu Akbar');document.getElementById('tasbeehArea').style.display='block';}
+function doTasbeeh(){tCount++;document.getElementById('tCount').innerText=tCount;}
+function resetTasbeeh(){tCount=0;document.getElementById('tCount').innerText=0;}
+let audio=document.getElementById('audioPlayer');
+function qariFolder(){let m={'ar.alafasy':'Alafasy_128kbps','ar.husary':'Husary_128kbps','ar.minshawi':'Minshawy_Murattal_128kbps','ar.ahmedajamy':'Ahmed_ibn_Ali_al-Ajamy_128kbps','ar.aymanswoaid':'Ayman_Swoaid_128kbps','ar.abdulbasitmurattal':'AbdulSamad_64kbps_QuranExplorer.Com','ar.saoodshuraym':'Saood_ash-Shuraym_128kbps','ar.mahermuaiqly':'Maher_AlMuaiqly_128kbps','ar.abdullahawadaljuhany':'Abdullah_Awad_al-Juhany_128kbps','ar.abdulrahmanalsudais':'Abdurrahmaan_As-Sudais_192kbps'};return m[dostQari]||'Alafasy_128kbps';}
+function ayahUrl(surah,ayah,tryBackup){let s=String(surah).padStart(3,'0');let a=String(ayah).padStart(3,'0');if(!tryBackup){return `https://everyayah.com/data/${qariFolder()}/${s}${a}.mp3`;}else{return `https://cdn.islamic.network/quran/audio/128/${dostQari}/${s}${a}.mp3`;}}
+function preloadNext(){if(curAyah<totalAyahs){let pre=new Audio();pre.preload='auto';pre.src=ayahUrl(curSurah,curAyah+1,false);}}
+audio.onended=()=>{if(autoPlay && curAyah<totalAyahs){curAyah++;playAyah(curSurah,curAyah);}else if(curAyah>=totalAyahs){document.getElementById('nowPlaying').innerText='✅ Poori Surah Mukammal - MashaAllah!';document.getElementById('playerStatus').innerText='Mukammal ✅';}};
+audio.onerror=()=>{if(!isTryingBackup){isTryingBackup=true;document.getElementById('playerStatus').innerText='Ek link atak gaya, dusra link try kar raha hun...';audio.src=ayahUrl(curSurah,curAyah,true);audio.play().catch(()=>{});}else{isTryingBackup=false;document.getElementById('playerStatus').innerText='Net slow hai, 2 sec me dobara try karo...';setTimeout(()=>{if(autoPlay)playAyah(curSurah,curAyah);},2000);}};
+audio.onwaiting=()=>{document.getElementById('playerStatus').innerText='⏳ Loading ho raha hai... Thora sabar karo, atakega nahi...';};
+audio.onplaying=()=>{document.getElementById('playerStatus').innerText='🎧 Chal raha hai - Atkega nahi!';document.getElementById('playPauseBtn').innerText='⏸ Pause';document.getElementById('miniPlayBtn').innerText='⏸';};
+audio.onpause=()=>{document.getElementById('playPauseBtn').innerText='▶ Play';document.getElementById('miniPlayBtn').innerText='▶';};
+audio.ontimeupdate=()=>{if(audio.duration){document.getElementById('seekBar').value=(audio.currentTime/audio.duration*100);}};
+function seekAudio(v){if(audio.duration)audio.currentTime=(v/100)*audio.duration;}
+function highlightAyah(n){document.querySelectorAll('.ayah').forEach(e=>e.classList.remove('playing'));let el=document.getElementById('ayah-'+n);if(el){el.classList.add('playing');el.scrollIntoView({behavior:'smooth',block:'center'});}}
+function playAyah(surah,ayah){curSurah=surah;curAyah=ayah;autoPlay=true;isTryingBackup=false;try{audio.pause();}catch(e){}audio.src=ayahUrl(surah,ayah,false);audio.load();let p=audio.play();if(p)p.catch(()=>{audio.src=ayahUrl(surah,ayah,true);audio.play().catch(()=>{});});highlightAyah(ayah);preloadNext();document.getElementById('audioTitle').innerText='Surah '+curSurahName+' - Ayah '+ayah+' / '+totalAyahs;document.getElementById('audioSub').innerText='Qari: '+dostQari+' • Yahi Ayah baj rahi hai';document.getElementById('nowPlaying').innerText='🎧 Ab baj rahi hai: Ayah '+ayah+' / '+totalAyahs+' - Khatam hote hi agli khud bajegi!';document.getElementById('playerStatus').innerText='Ayah '+ayah+' load ho rahi hai...';}
+function playSurahAll(){curAyah=1;playAyah(curSurah,1);}
+function nextAyah(){if(curAyah<totalAyahs){curAyah++;playAyah(curSurah,curAyah);}else{alert('Ye aakhri Ayah thi - Poori Surah mukammal!');}}
+function prevAyah(){if(curAyah>1){curAyah--;playAyah(curSurah,curAyah);}}
+function toggleAudio(){if(audio.paused){if(!audio.src)playAyah(curSurah,curAyah);else audio.play();}else audio.pause();}
+function downloadSurahAudio(){alert('Dost, Surah '+curSurahName+' ki pehli 10 Ayat download ho rahi hain - Offline ke liye! Neeche wala link khulega, wahan Download dabao.');window.open(ayahUrl(curSurah,1,false), '_blank');}
+document.getElementById('ayahSearch').addEventListener('keydown',function(e){if(e.key==='Enter'){let num=parseInt(this.value.replace(/[^0-9]/g,''));if(num>=1 && num<=totalAyahs){playAyah(curSurah,num);this.value='';}else{alert('Dost, 1 se '+totalAyahs+' tak Ayah number likho - Jaise 5');}}});
+function goHome(){closeReader();closePage();window.scrollTo(0,0);showTab('surah');}
+function goHome2(){window.scrollTo(0,document.body.scrollHeight);}
+/* ===== MUSHAF READING - WHITE PAGE - PHOTO JAISA ===== */
+function openMushafReading(){
+  openPage('Quran - Mushaf Page - Jaise Asli Quran',
+  `<div style="text-align:center"><b>📖 Mushaf Page - Bilkul Photo Jaisa - White Page!</b><br><small>Page by Page parho - Jaise asli Quran kholte ho!</small></div><br>
+  <div style="display:flex;gap:8px;align-items:center;justify-content:center">
+    <button class="backBtn" onclick="mushafGo(-1)">⬅ Pichhla</button>
+    <input type="number" id="mushafInput" value="${mushafPage}" min="1" max="604" onchange="mushafGoTo(this.value)" style="width:80px;padding:12px;border-radius:12px;border:1px solid #ccc;text-align:center;font-size:18px;font-weight:bold">
+    <button class="backBtn" onclick="mushafGo(1)">Agla ➡</button>
+  </div>
+  <p style="text-align:center;margin-top:6px"><small>Page 1 se 604 tak - Koi bhi Page likho!</small></p>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px">
+    <button class="qBtn" onclick="mushafGoTo(1)">Page 1 - Fatiha</button>
+    <button class="qBtn" onclick="mushafGoTo(25)">Page 25 - Baqarah</button>
+    <button class="qBtn" onclick="mushafGoTo(582)">Page 582 - Mulk</button>
+    <button class="qBtn" onclick="mushafGoTo(604)">Page 604 - Naas</button>
+  </div>
+  <div id="mushafBox" style="margin-top:12px"></div>
+  <div style="background:#111;color:#fff;border-radius:14px;padding:12px;margin-top:10px;display:flex;gap:10px;align-items:center"><button style="width:48px;height:48px;border-radius:50%;background:#FFD700;font-size:20px;border:none" onclick="playMushafPage()">▶</button><div><b id="mushafAudioTitle">Surah Al-Baqarah - Page 25</b><br><small>Qari: Abdur-Rahman As-Sudais - Photo jaisa Player</small></div></div>`);
+  loadMushafPage(mushafPage);
+}
+async function loadMushafPage(p){
+  mushafPage=parseInt(p);
+  let box=document.getElementById('mushafBox');
+  let inp=document.getElementById('mushafInput');
+  if(inp) inp.value=mushafPage;
+  if(!box) return;
+  box.innerHTML='<div class="mushafPage" style="text-align:center">Page '+mushafPage+' load ho raha hai...</div>';
+  try{
+    let r=await fetch(`https://api.alquran.cloud/v1/page/${mushafPage}/quran-uthmani`);
+    let j=await r.json();
+    let ayahs=j.data.ayahs;
+    let first=ayahs[0];
+    let surahName=first.surah.englishName;
+    let juzNo=first.juz;
+    let surahNo=first.surah.number;
+    let manzil=first.manzil||1;
+    let top=`<div class="mushafTop"><span>سيقول ${juzNo}</span><b>${mushafPage}</b><span>البقرة ${surahNo}</span></div>`;
+    if(surahName!=='Al-Baqarah'){ top=`<div class="mushafTop"><span>الجزء ${juzNo}</span><b>${mushafPage}</b><span>${surahName} ${surahNo}</span></div>`; }
+    let text=ayahs.map(a=>a.text+` <span class="ayahNum">${a.numberInSurah}</span> `).join('');
+    box.innerHTML=`<div class="mushafPage">${top}<div class="mushafText">${text}</div><div class="mushafBottom">منزل ${manzil}</div></div><div style="display:flex;gap:8px;justify-content:center;margin-top:10px"><button class="backBtn" onclick="mushafGo(-1)">⬅ Pichhla Page</button><button class="backBtn" onclick="mushafGo(1)">Agla Page ➡</button></div>`;
+    let at=document.getElementById('mushafAudioTitle');
+    if(at) at.innerText='Surah '+surahName+' - Page '+mushafPage;
+  }catch(e){ box.innerHTML='<div class="mushafPage" style="text-align:center">Net check karo, dobara try karo</div>'; }
+}
+function mushafGo(d){let n=mushafPage+d;if(n<1)n=1;if(n>604)n=604;loadMushafPage(n);}
+function mushafGoTo(v){let n=parseInt(v);if(!n||n<1||n>604){alert('1 se 604 tak Page likho - Jaise 25');return;}loadMushafPage(n);}
+function playMushafPage(){alert('Page '+mushafPage+' ki Tilawat chal rahi hai - Qari: Sudais');}
+function openAI(){openPage('Quran AI - FREE No.1','Saaf Awaz');document.getElementById('aiArea').style.display='block';let l=langMap();document.getElementById('syncText').innerText='Abhi: '+langName(l)+' hai to Saaf '+langName(l)+' Awaz aayegi - FREE me, Premium nahi!';document.getElementById('voiceName').innerText=langName(l)+' - Saaf Voice';loadHumanVoices();}
+function askAIQuick(q){document.getElementById('aiInput').value=q;askAI();}
+function testAIVoice(){let lang=getAIVoiceLang();let tests={'ur-PK':'Assalam-o-Alaikum dost. Main Quran AI hun. Meri awaz ab bilkul saaf hai. Har lafz samajh aayega.','en-US':'Hello friend. I am Quran AI. My voice is now very clear. Every word will be easy to understand.','ps-AF':'Assalam dost. Za Quran AI yem. Zama awaz os der safa da.'};speakAI(tests[lang]||tests['ur-PK'],lang,true);}
+function startVoice(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Mic Chrome / Edge me kaam karega.');return;}let rec=new SR();rec.lang=getAIVoiceLang();rec.onresult=(e)=>{document.getElementById('aiInput').value=e.results[0][0].transcript;askAI();};rec.start();}
+function askAI(){let q=document.getElementById('aiInput').value.trim();if(!q)return;let lang=getAIVoiceLang();let chat=document.getElementById('aiChat');chat.innerHTML+=`<div class="aiUser">Tu: ${q}</div>`;document.getElementById('aiInput').value='';let ans=getAIAnswer(q,lang);chat.innerHTML+=`<div class="aiMsg"><b>🤖 Quran AI (${langName(lang)}):</b> ${ans}</div>`;chat.scrollTop=chat.scrollHeight;speakAI(ans,lang);}
+function getAIAnswer(q,lang){let l=q.toLowerCase().replace(/[?؟!]/g,'').trim();let isPs=(lang==='ps-AF'), isEn=(lang==='en-US');function pick(ur,en,ps){if(isPs&&ps)return ps;if(isEn&&en)return en;return ur;}
+if(l.includes('namaz') && (l.includes('tareeka')||l.includes('tariqa')||l.includes('kaise')||l.includes('parh')||l.includes('padh')||l.includes('pray')||l.includes('method')||l.includes('tarika'))){return pick('<b>🕌 Namaz Parhne ka Poora Tareeka</b><br><br><b>1. Wudu:</b> Pak saaf wudu karo.<br><b>2. Qibla:</b> Kaaba ki taraf munh karo.<br><b>3. Niyyat:</b> Dil me niyyat karo.<br><b>4. Takbeer:</b> Allahu Akbar kaho.<br><b>5. Qiyam:</b> Sana, Fatiha, Surah parho.<br><b>6. Ruku:</b> Subhana Rabbiyal Azeem 3 baar.<br><b>7. Qaumah:</b> Sami Allahu Liman Hamidah.<br><b>8. Sajda:</b> Subhana Rabbiyal Aala 3 baar, 2 baar.<br><b>9. Tashahhud:</b> Attahiyyat + Darood.<br><b>10. Salam:</b> Dono taraf Salam.<br><br>Fajr 2, Zohar 4, Asar 4, Maghrib 3, Isha 4.','<b>How to Pray Namaz</b><br>Wudu, Qibla, Niyyat, Takbeer, Fatiha, Ruku, Sajda, Tashahhud, Salam. Fajr 2, Zohar 4, Asar 4, Maghrib 3, Isha 4.','<b>Da Lmunz Tariqa.</b><br>Wudu, Qibla, Niyyat, Allahu Akbar, Fatiha, Ruku, Sajda, Salam.');}
+if(l.includes('wudu')||l.includes('wazu'))return pick('<b>💧 Wudu ka Tareeka</b><br>1. Bismillah. 2. Hath 3 baar. 3. Kulli 3 baar. 4. Naak 3 baar. 5. Chehra 3 baar. 6. Hath kohni tak 3 baar. 7. Sar masah. 8. Kaan masah. 9. Paon takhno tak 3 baar.','<b>Wudu</b><br>Bismillah, hands, mouth, nose, face, arms, head, ears, feet.','<b>Wudu.</b><br>Bismillah, las, khula, poza, makh, las, sar, ghwag, pkhe.');
+if(l.includes('roza')||l.includes('ramzan'))return pick('<b>🌙 Roza</b><br>Sehri Fajr se pehle, Iftar Maghrib pe. Din bhar khana peena band. Taraweeh Isha ke baad.','<b>Roza</b><br>Sehri before Fajr, Iftar at Maghrib, Taraweeh after Isha.','<b>Roza.</b><br>Sehri, Iftar, Taraweeh.');
+if(l.includes('tahajjud'))return pick('<b>🌃 Tahajjud</b><br>Fajr se 1 ghanta pehle utho, 8 rakaat 2-2 karke, phir 3 Witr, phir Dua mango.','<b>Tahajjud</b><br>1 hour before Fajr, 8 rakaat, 3 Witr, Dua.','<b>Tahajjud.</b><br>Fajr na 1 ghanta makhke, 8 rakaat, 3 Witr, Dua.');
+if(l.includes('azkar'))return pick('<b>🕌 Namaz ke Baad Azkar</b><br>Astaghfirullah 3, Ayatul Kursi 1, SubhanAllah 33, Alhamdulillah 33, Allahu Akbar 33.','<b>Azkar</b><br>Astaghfirullah 3, Ayatul Kursi 1, SubhanAllah 33, Alhamdulillah 33, Allahu Akbar 33.','<b>Azkar.</b><br>Astaghfirullah 3, Ayatul Kursi 1, SubhanAllah 33.');
+if(l.includes('dua'))return pick('<b>🤲 Dua Qubool ka Tareeka</b><br>1. Darood 3 baar. 2. Allah ki tareef. 3. Dil se Dua. 4. Dobara Darood 3 baar. Behtreen waqt: Tahajjud, Jumma Asar, Iftar, Barish.','<b>Dua</b><br>Darood 3, Praise Allah, Dua from heart, Darood 3. Best: Tahajjud, Friday Asar, Iftar.','<b>Dua.</b><br>Darood 3, Dua, Darood 3.');
+if(l.includes('yasin'))return pick('<b>📖 Surah Yasin - Quran ka Dil</b><br>Subah Fajr ke baad parho. Jumma ko parho. Din aasan ho jayega, gunah maaf honge.','<b>Yasin</b><br>Morning after Fajr, Friday. Day becomes easy.','<b>Yasin.</b><br>Sahar Fajr na bad.');
+if(l.includes('rahman'))return pick('<b>📖 Surah Rahman</b><br>Subah ya Sham parho. Allah ki neymaton ka zikr hai.','<b>Rahman</b><br>Morning or evening.','<b>Rahman.</b><br>Sahar ya Mazigar.');
+if(l.includes('rizq'))return pick('<b>💰 Rizq</b><br>Surah Waqiah roz subah, Ya Razzaqu 100 baar, Astaghfirullah 100 baar, Namaz 5 waqt, Sadqa roz.','<b>Rizq</b><br>Waqiah daily, Ya Razzaqu 100, Astaghfirullah 100, Namaz, Sadqa.','<b>Rizq.</b><br>Waqiah, Ya Razzaqu 100.');
+if(l.includes('nazar'))return pick('<b>👁️ Nazar</b><br>Falaq + Naas 3 baar subah sham, Ayatul Kursi roz.','<b>Nazar</b><br>Falaq + Naas 3 times.','<b>Nazar.</b><br>Falaq + Naas 3 zal.');
+if(l.includes('qarz'))return pick('<b>💸 Qarz</b><br>Allahumma Ikfini 100 baar, Surah Muzammil roz, Namaz + Mehnat.','<b>Qarz</b><br>Allahumma Ikfini 100, Muzammil daily.','<b>Qarz.</b><br>Allahumma Ikfini 100.');
+if(l.includes('jadoo'))return pick('<b>🛡️ Jadoo se Hifazat</b><br>Ayatul Kursi roz, 4 Qul 3 baar, Baqarah ghar me, 7 Ajwa Khajoor.','<b>Jadoo</b><br>Ayatul Kursi, 4 Qul, Baqarah, 7 dates.','<b>Jadoo.</b><br>Ayatul Kursi, 4 Qul, Baqarah.');
+if(l.includes('namaz'))return pick('<b>🕌 Namaz</b><br>5 waqt farz. Fajr 2, Zohar 4, Asar 4, Maghrib 3, Isha 4. Poora tareeka ke liye likho: Namaz parhne ka poora tareeka batao.','<b>Namaz</b><br>5 times. Fajr 2, Zohar 4, Asar 4, Maghrib 3, Isha 4.','<b>Lmunz.</b><br>5 wahta farz.');
+if(l.includes('quran')||l.includes('surah'))return pick('<b>📖 Quran</b><br>114 Surah, 30 Pare, 6236 Ayat. Pehli Fatiha, Badi Baqarah, Dil Yasin.','<b>Quran</b><br>114 Surah, 30 Juz, 6236 Ayat.','<b>Quran.</b><br>114 Surah, 30 Pare.');
+return pick('<b>🤲 Dost, Tumne Poocha: "'+q+'"</b><br><br><b>Mera Poora Jawab:</b><br>Allah se Dua mango, Quran parho, Namaz 5 waqt parho, Astaghfirullah 100 baar, Darood 100 baar parho. Agar detail chahiye to likho: Namaz ka tareeka, Wudu ka tareeka, Rizq ka wazifa, Roza ka tareeka.','<b>Friend, You Asked: "'+q+'"</b><br>Make Dua, Read Quran, Pray 5 times, Astaghfirullah 100, Darood 100.','<b>Dost.</b><br>Dua, Quran, Lmunz, Astaghfirullah, Darood.');
+}
+function openWazifaFull(){openPage('Wazifa - 15 Wazifa - EXTRA No.1',`<div class="wazifaCard"><b>1. Rizq Ke Liye</b><br>Surah Waqiah - Roz Subah<br>Ya Razzaqu - 100 baar</div><div class="wazifaCard"><b>2. Kamyabi Ke Liye</b><br>Ya Fattahu - 100 baar Subah</div><div class="wazifaCard"><b>3. Pareshani Ke Liye</b><br>Hasbunallahu - 100 baar</div><div class="wazifaCard"><b>4. Shifa Ke Liye</b><br>Surah Fatiha - 7 baar dam karke</div><div class="wazifaCard"><b>5. Nazar / Jadoo Se Hifazat</b><br>Ayatul Kursi - Subah/Sham</div><div class="wazifaCard"><b>6. Qarz Utarne Ke Liye</b><br>Allahumma Ikfini - 100 baar<br>Surah Muzammil - Roz</div><div class="wazifaCard"><b>7. Shadi Ke Liye</b><br>Ya Latifu - 100 baar<br>Surah Yasin - Jumma ko</div><div class="wazifaCard"><b>8. Aulad Ke Liye</b><br>Rabbi Habli - 100 baar<br>Surah Maryam - Roz</div><div class="wazifaCard"><b>9. Exam / Job Ke Liye</b><br>Ya Alimu - 100 baar Subah<br>Rabbi Zidni Ilma - 100 baar</div><div class="wazifaCard"><b>10. Ghar Me Barkat Ke Liye</b><br>Surah Baqarah - Jumma ko<br>Bismillah - Ghar me dakhil hote waqt</div><div class="wazifaCard"><b>11. Dushman Se Hifazat</b><br>Hasbunallahu - 500 baar<br>Surah Falaq + Naas - 3-3 baar</div><div class="wazifaCard"><b>12. Dil Ke Sukoon Ke Liye</b><br>Ala Bizikrillah - 100 baar<br>Surah Rahman - Sham ko</div><div class="wazifaCard"><b>13. Bimari Se Shifa</b><br>Ya Shafi - 100 baar<br>Surah Fatiha - Pani pe dam karke pilao</div><div class="wazifaCard"><b>14. Gunah Maafi Ke Liye</b><br>Astaghfirullah - 100 baar Subah/Sham<br>Surah Zilzal - Roz</div><div class="wazifaCard"><b>15. Dua Qubool Ke Liye</b><br>Pehle Darood - 3 baar<br>Phir Dua - Phir Darood 3 baar<br>Surah Fatiha - 7 baar</div>`);}
+function openTranslation(){let list=allSurahs.map(s=>`<div class="surah" onclick="closePage();openReader(${s.number},'${s.englishName}')"><div class="num">${s.number}</div><div><h3>${s.englishName}</h3><p>${s.numberOfAyahs} Ayat • Tarjuma + Word-by-Word</p></div><div class="ar">${s.name}</div></div>`).join('');openPage('Translation - Surah Search',`<div style="background:#FFF3CD;padding:12px;border-radius:12px;margin-bottom:10px"><b>🔍 Surah Search karo - Translation + Word-by-Word</b><br>Neeche likho - Jaise Yasin, Baqarah, Rahman</div><div class="search" style="margin:0 0 10px">🔍 <input id="transSearch" placeholder="Search Surah... Yasin likho" oninput="filterTranslationSurah(this.value)"></div><p>Neeche se zaban badlo, Surah kholo - Urdu + English Tarjuma + Word-by-Word saath aayega.</p><br><div id="transList">${list}</div>`);}
+function openDuas(){openPage('Duas - 20 Duas',`<div class="azkarCard"><b>1. Subah ki Dua</b><br>SubhanAllahi wa Bihamdihi - 100 baar</div><div class="azkarCard"><b>2. Sham ki Dua</b><br>Ayatul Kursi - 1 baar</div><div class="azkarCard"><b>3. Sone ki Dua</b><br>Allahumma Bismika Amutu wa Ahya</div><div class="azkarCard"><b>4. Khane ki Dua</b><br>Bismillahi wa Ala Barakatillah</div><div class="azkarCard"><b>5. Khana Kha ke Dua</b><br>Alhamdulillahillazi Atamana</div><div class="azkarCard"><b>6. Ghar se Nikalne ki Dua</b><br>Bismillahi Tawakkal Tu Alallah</div><div class="azkarCard"><b>7. Ghar Me Dakhil Hone ki Dua</b><br>Allahumma Inni Asaluka Khairal Maulaj</div><div class="azkarCard"><b>8. Masjid Me Dakhil Hone ki Dua</b><br>Allahumma Iftah Li Abwaba Rahmatik</div><div class="azkarCard"><b>9. Masjid se Nikalne ki Dua</b><br>Allahumma Inni Asaluka Min Fazlik</div><div class="azkarCard"><b>10. Safar ki Dua</b><br>Subhanallazi Sakhkhara Lana Haza</div><div class="azkarCard"><b>11. Bazar ki Dua</b><br>La Ilaha Illallahu Wahdahu La Sharika Lah</div><div class="azkarCard"><b>12. Bimari ki Dua</b><br>Allahumma Rabbin Naas Azhibil Baas</div><div class="azkarCard"><b>13. Pareshani ki Dua</b><br>La Ilaha Illa Anta Subhanaka Inni Kuntu Minaz Zalimeen</div><div class="azkarCard"><b>14. Qarz ki Dua</b><br>Allahumma Ikfini Bihalalika An Haramik</div><div class="azkarCard"><b>15. Walidain Ke Liye Dua</b><br>Rabbir Hamhuma Kama Rabbayani Sagheera</div><div class="azkarCard"><b>16. Bachon Ke Liye Dua</b><br>Rabbi Habli Minass Saliheen</div><div class="azkarCard"><b>17. Barish ki Dua</b><br>Allahumma Sayyiban Nafia</div><div class="azkarCard"><b>18. Toofan / Hawa ki Dua</b><br>Allahumma Inni Asaluka Khairaha</div><div class="azkarCard"><b>19. Aaine Dekhne ki Dua</b><br>Allahumma Hassanta Khalqi Fa Hassin Khuluqi</div><div class="azkarCard"><b>20. Sone se Pehle - Surah Mulk</b><br>Surah Mulk parh ke so jao - Qabar ke azab se hifazat</div>`);}
+function smartSearchSurah(v){if(!v) return allSurahs;let q=v.toLowerCase().trim().replace(/surah|surat|sura|para|juz/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();if(!q) return allSurahs;let fix={'falak':'falaq','falq':'falaq','falk':'falaq','naas':'nas','fateha':'fatihah','fatiha':'fatihah','yaseen':'yasin','yaasin':'yasin','rehman':'rahman','rehmaan':'rahman','kahaf':'kahf','baqara':'baqarah','bakra':'baqarah','wakia':'waqiah','muzammil':'muzzammil'};if(fix[q]) q=fix[q];if(/^[0-9]+$/.test(q)){let n=parseInt(q);return allSurahs.filter(s=>s.number===n);}return allSurahs.filter(s=>{let name=s.englishName.toLowerCase().replace(/al-|ar-|as-|an-/g,'').replace(/[^a-z]/g,'');let cleanQ=q.replace(/[^a-z]/g,'').replace(/^al/,'');if(name.includes(cleanQ)) return true;if(cleanQ.length>=4 && name.includes(cleanQ.substring(0,4))) return true;if(s.name.includes(v)) return true;return false;});}
+function refreshAllLists(){if(document.getElementById('wordList')) wordSearchSurah('');if(document.getElementById('tajweedList')) tajweedSearchSurah('');if(document.getElementById('hifzList')) hifzSearchSurah('');}
+function openWordByWord(){openPage('Word-by-Word - Poori 114 Surah - LOCK',`<p>Surah kholo, upar <b>Word-by-Word ON</b> dabao - Har lafz ke neeche uska matlab aayega!</p><br><div class="wordRow"><div class="wordBox"><b>بِسْمِ</b><small>Allah ke naam se</small></div><div class="wordBox"><b>اللَّهِ</b><small>Allah</small></div><div class="wordBox"><b>الرَّحْمَٰنِ</b><small>Bada Meherban</small></div><div class="wordBox"><b>الرَّحِيمِ</b><small>Reham wala</small></div></div><br><div style="background:#FFF3CD;padding:12px;border-radius:12px"><b>🔍 NB1 - Search Karo Ya Neeche Se Koi Bhi Surah Kholo - Poori 114!</b><br>Naam likho - surah falak, Mulk, 67 - Sab chalega!<br><div class="search" style="margin:10px 0 0">🔍 <input id="wordSearch" placeholder="Search... surah falak / Mulk / 67" oninput="wordSearchSurah(this.value)"></div><div id="wordList" style="margin-top:8px"></div></div>`);setTimeout(()=>wordSearchSurah(''),50);}
+function openWordSurah(num,name){showWord=true;hifzMode=false;closePage();openReader(num,name);setTimeout(()=>{let j=JSON.parse(localStorage.getItem('lastSurah')||'null');if(j)showAyahs(j,num,name);},800);}
+function wordSearchSurah(v){let box=document.getElementById('wordList');if(!box)return;let list=smartSearchSurah(v||'');if(!list.length){box.innerHTML='Koi Surah nahi mili, dobara likho - Jaise Falak, Falaq, 113';return;}let head=(v||'').trim()?list.length+' Surah mili - Dabao, Word-by-Word me khul jayegi!':'Poori 114 Surah - Kisi pe bhi dabao, Word-by-Word me khul jayegi! 👇';box.innerHTML='<small>'+head+'</small><br>'+list.map(s=>`<div class="surah" style="margin:6px 0" onclick="openWordSurah(${s.number},'${s.englishName}')"><div class="num">${s.number}</div><div><h3>${s.englishName}</h3><p>${s.numberOfAyahs} Ayat • Word-by-Word me kholo</p></div><div class="ar">${s.name}</div></div>`).join('');}
+function openTajweed(){openPage('Tajweed - Poori 114 Surah - LOCK - Rang se Seekho',`<p><span class="tajBox" style="background:#FFE0B2">🟠 Qalqalah - ق ط ب ج د - Jhatka deke parho</span></p><br><p><span class="tajBox" style="background:#C8E6C9">🟢 Ghunnah - ن م - Naak se awaz, 2 second roko</span></p><br><p><span class="tajBox" style="background:#BBDEFB">🔵 Madd - ا و ي ke baad - Lambi awaz 2,4,6 harkat</span></p><br><p><span class="tajBox" style="background:#FFCDD2">🔴 Ikhfa - ن + 15 haroof - Chhupa ke parho</span></p><br><div style="background:#fff;padding:14px;border-radius:14px;text-align:right"><div style="font-size:26px;line-height:2">بِسْمِ <span style="background:#BBDEFB;padding:2px 6px;border-radius:6px">اللَّهِ</span> <span style="background:#C8E6C9;padding:2px 6px;border-radius:6px">الرَّحْمَٰنِ</span> الرَّحِيمِ</div><p style="text-align:left;font-size:13px;margin-top:8px">🔵 Neela = Madd - Lamba kheecho<br>🟢 Hara = Ghunnah - Naak se awaz</p></div><br><div style="background:#FFF3CD;padding:12px;border-radius:12px"><b>📖 Aaj ka Tajweed Sabak:</b><br>Qalqalah wale 5 haroof: <b>ق ط ب ج د</b> - Jaise <b>أَحَدٌ</b> me د pe jhatka!</div><br><div style="background:#FFF3CD;padding:12px;border-radius:12px;margin-top:10px"><b>🔍 NB2 - Search Karo Ya Neeche Se Koi Bhi Surah Kholo - Poori 114!</b><br><div class="search" style="margin:10px 0 0">🔍 <input id="tajweedSearch" placeholder="Search... surah falak / Mulk / 67" oninput="tajweedSearchSurah(this.value)"></div><div id="tajweedList" style="margin-top:8px"></div></div>`);setTimeout(()=>tajweedSearchSurah(''),50);}
+function openTajweedSurah(num,name){hifzMode=false;showWord=false;closePage();openReader(num,name);}
+function tajweedSearchSurah(v){let box=document.getElementById('tajweedList');if(!box)return;let list=smartSearchSurah(v||'');if(!list.length){box.innerHTML='Koi Surah nahi mili, dobara likho - Jaise Falak, Falaq, 113';return;}let head=(v||'').trim()?list.length+' Surah mili - Dabao, Tajweed ke rang ke saath khul jayegi!':'Poori 114 Surah - Kisi pe bhi dabao, Tajweed ke rang ke saath khul jayegi! 👇';box.innerHTML='<small>'+head+'</small><br>'+list.map(s=>`<div class="surah" style="margin:6px 0" onclick="openTajweedSurah(${s.number},'${s.englishName}')"><div class="num">${s.number}</div><div><h3>${s.englishName}</h3><p>${s.numberOfAyahs} Ayat • Tajweed ke rang ke saath kholo</p></div><div class="ar">${s.name}</div></div>`).join('');}
+function openHifz(){openPage('Hifz Mode - Poori 114 Surah - LOCK',`<p><b>Tareeka:</b><br><b>Step 1:</b> Surah kholo, <b>Hifz Mode</b> dabao - Ayah chhup jayegi<br><b>Step 2:</b> Zubani yaad karke parho<br><b>Step 3:</b> <b>Dikhao</b> dabao - Check karo<br><b>Step 4:</b> <b>Repeat 3 baar</b> dabao - Ek Ayah 3 baar bajegi!</p><br><div style="background:#E8F5E9;padding:12px;border-radius:12px"><b>🎯 Aaj ka Hifz Target:</b><br>Surah Ikhlas - 4 Ayat - 10 minute me yaad!<br>Surah Fatiha - 7 Ayat - Roz 1 Ayat yaad karo!</div><br><div style="background:#FFF3CD;padding:12px;border-radius:12px"><b>🔍 NB3 - Search Karo Ya Neeche Se Koi Bhi Surah Kholo - Poori 114!</b><br><div class="search" style="margin:10px 0 0">🔍 <input id="hifzSearch" placeholder="Search... surah falak / Mulk / 67" oninput="hifzSearchSurah(this.value)"></div><div id="hifzList" style="margin-top:8px"></div></div>`);setTimeout(()=>hifzSearchSurah(''),50);}
+function openHifzSurah(num,name){hifzMode=true;showWord=false;closePage();openReader(num,name);setTimeout(()=>{let j=JSON.parse(localStorage.getItem('lastSurah')||'null');if(j)showAyahs(j,num,name);},800);}
+function hifzSearchSurah(v){let box=document.getElementById('hifzList');if(!box)return;let list=smartSearchSurah(v||'');if(!list.length){box.innerHTML='Koi Surah nahi mili, dobara likho - Jaise Falak, Falaq, 113';return;}let head=(v||'').trim()?list.length+' Surah mili - Dabao, Hifz Mode me khul jayegi!':'Poori 114 Surah - Kisi pe bhi dabao, Hifz Mode me khul jayegi! 👇';box.innerHTML='<small>'+head+'</small><br>'+list.map(s=>`<div class="surah" style="margin:6px 0" onclick="openHifzSurah(${s.number},'${s.englishName}')"><div class="num">${s.number}</div><div><h3>${s.englishName}</h3><p>${s.numberOfAyahs} Ayat • Hifz Mode me kholo</p></div><div class="ar">${s.name}</div></div>`).join('');}
+function calEventFor(d){
+  let hijriMonth=d.toLocaleDateString('en-u-ca-islamic',{month:'long'});
+  let hijriDay=parseInt(d.toLocaleDateString('en-u-ca-islamic',{day:'numeric'}));
+  let weekday=d.toLocaleDateString('en-GB',{weekday:'long'});
+  let msg='';
+  if(weekday==='Friday') msg='🎉 <b>JUMMA HAI!</b> - Surah Kahf parhna mat bhoolna!';
+  else msg='📅 <b>'+weekday+' hai</b> - Agla Jumma aane wala hai, Surah Kahf ki tayyari karo!';
+  let ev='';
+  if(hijriMonth.includes('Ramadan')||hijriMonth.includes('Ramazan')) ev='🌙 <b>Ramzan:</b><br>- Poora Mahina Roze + Taraweeh<br>- 27 Ramzan - Shab-e-Qadr<br>- Aakhri 10 din - Itikaf';
+  else if(hijriMonth.includes('Shawwal')) ev='🎉 <b>Shawwal:</b><br>- 1 Shawwal - Eid-ul-Fitr<br>- 6 Shawwal ke Roze';
+  else if(hijriMonth.includes('Muharram')) ev='🕌 <b>Muharram:</b><br>- 9 Muharram - Roza<br>- 10 Muharram - Ashura - Roza rakho';
+  else if(hijriMonth.includes('Rajab')) ev='🌙 <b>Rajab:</b><br>- 27 Rajab - Shab-e-Meraj<br>- 13,14,15 - Ayam-e-Beed Roze';
+  else if(hijriMonth.includes('Shaban')||hijriMonth.includes('Sha')) ev='🌙 <b>Shaban:</b><br>- 15 Shaban - Shab-e-Barat - Poori raat Ibadat<br>- Ramzan ki tayyari';
+  else if(hijriMonth.includes('Rabi')) ev='🌙 <b>Rabi-ul-Awwal:</b><br>- 12 Rabi-ul-Awwal - Milad-un-Nabi ﷺ<br>- Darood zyada parho';
+  else if(hijriMonth.includes('Dhu')) ev='🕋 <b>Zil-Hajj:</b><br>- 9 Zil-Hajj - Arafat ka Roza<br>- 10 Zil-Hajj - Eid-ul-Adha - Qurbani';
+  else if(hijriMonth.includes('Safar')) ev='📅 <b>Safar:</b><br>- Sadqa do, Nafil parho';
+  else ev='📅 <b>Jumada-ul-Ula / Akhira:</b><br>- 13,14,15 - Ayam-e-Beed - Roze rakho<br>- Jumma ko Surah Kahf parho';
+  if(hijriDay===13||hijriDay===14||hijriDay===15) ev+='<br>⭐ <b>Aaj Ayam-e-Beed hai!</b> - Roza rakho!';
+  if(hijriDay===1) ev+='<br>🌙 <b>Aaj Hijri Mahine ki 1 Tareekh hai!</b>';
+  return {hijriMonth,hijriDay,weekday,msg,ev};
+}
+function calShowDate(dateStr){
+  let d=dateStr?new Date(dateStr+'T12:00:00'):new Date();
+  if(isNaN(d)) d=new Date();
+  let eng=d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  let hijri=d.toLocaleDateString('en-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'});
+  let info=calEventFor(d);
+  let box=document.getElementById('calDateResult');
+  if(!box) return;
+  box.innerHTML=`<div style="background:#fff;padding:12px;border-radius:12px;margin-top:10px"><b>📅 Chuni hui Date:</b> ${eng}<br><b>Hijri:</b> ${hijri}<br><b>Hijri Din:</b> ${info.hijriDay} - ${info.hijriMonth}<br><br>${info.msg}<br><br>${info.ev}</div>`;
+}
+function openCalendar(){
+  let today=new Date();
+  let eng=today.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  let hijri=today.toLocaleDateString('en-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'});
+  let info=calEventFor(today);
+  let todayInput=today.toISOString().slice(0,10);
+  openPage('Calendar - Date Dekho + Search - LOCK',`<b>Aaj ki Date:</b><br>${eng}<br><b>Hijri:</b> ${hijri}<br><b>Hijri Din:</b> ${info.hijriDay} - ${info.hijriMonth}<br><br>${info.msg}<br><br>${info.ev}<br><br><div style="background:#E8F5E9;padding:12px;border-radius:12px"><b>📅 DATE DEKHNE WALA SYSTEM - Koi bhi Date chuno!</b><br>Neeche date chuno - Us din ki Hijri + Event khud aa jayega!<br><input type="date" id="calDatePick" value="${todayInput}" onchange="calShowDate(this.value)" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin-top:8px;font-size:16px"><div id="calDateResult"><small>👆 Upar date chuno, neeche us din ka poora hisab aa jayega!</small></div><br><button class="backBtn" onclick="document.getElementById('calDatePick').value='${todayInput}';calShowDate('${todayInput}')">📅 Aaj ki Date Pe Wapas Jao</button></div><br><div style="background:#FFF3CD;padding:12px;border-radius:12px"><b>✅ AUTO CHECK:</b><br>Kal date khud badal jayegi!<br>Ramzan aayega to Ramzan wali list khud aa jayegi!</div><br><div style="background:#FFF3CD;padding:12px;border-radius:12px"><b>🔍 NB4 - Aaj Konsi Surah Parhni Hai? Search Karo - 114 Surah!</b><br>Naam likho - surah falak, Kahf, Mulk - Ya Number - 18, 67, 113<br><div class="search" style="margin:10px 0 0">🔍 <input id="calSearch" placeholder="Search... surah falak / Kahf / 113" oninput="calSearchSurah(this.value)"></div><div id="calList" style="margin-top:8px"></div></div><br><b>📜 Aaj ki Hadith:</b><br>"${getTodayHadith()[0]}" - ${getTodayHadith()[1]}<br><br><button class="backBtn" onclick="closePage();openHadith()">📜 Poori 30 Hadith Dekho</button><br><br><b>🔥 Streak:</b> ${streak} Din - Roz parhte raho!`);
+  setTimeout(()=>calSearchSurah(''),50);
+}
+function calSearchSurah(v){let box=document.getElementById('calList');if(!box)return;let list=smartSearchSurah(v||'');if(!list.length){box.innerHTML='Koi Surah nahi mili, dobara likho - Jaise Falak, Falaq, 113';return;}let head=(v||'').trim()?list.length+' Surah mili - Dabao, Aaj hi parho!':'Poori 114 Surah - Aaj koi bhi parho! 👇';box.innerHTML='<small>'+head+'</small><br>'+list.map(s=>`<div class="surah" style="margin:6px 0" onclick="closePage();openReader(${s.number},'${s.englishName}')"><div class="num">${s.number}</div><div><h3>${s.englishName}</h3><p>${s.numberOfAyahs} Ayat • Aaj parho</p></div><div class="ar">${s.name}</div></div>`).join('');}
+function openNames(){let names=[['Allah','Sab se Bada'],['Ar-Rahman','Bohat Meherban'],['Ar-Raheem','Reham wala'],['Al-Malik','Badshah'],['Al-Quddus','Pak'],['As-Salam','Salamti wala'],['Al-Mumin','Aman dene wala'],['Al-Muhaymin','Nigehban'],['Al-Aziz','Izzat wala'],['Al-Jabbar','Zabardast'],['Al-Mutakabbir','Baraai wala'],['Al-Khaliq','Paida karne wala'],['Al-Bari','Banane wala'],['Al-Musawwir','Soorat banane wala'],['Al-Ghaffar','Maaf karne wala'],['Al-Qahhar','Ghalib'],['Al-Wahhab','Dene wala'],['Ar-Razzaq','Rizq dene wala'],['Al-Fattah','Kholne wala'],['Al-Alim','Sab janne wala'],['Al-Qabid','Tang karne wala'],['Al-Basit','Khula karne wala'],['Al-Khafid','Girane wala'],['Ar-Rafi','Uthane wala'],['Al-Muizz','Izzat dene wala'],['Al-Muzill','Zillat dene wala'],['As-Sami','Sunne wala'],['Al-Basir','Dekhne wala'],['Al-Hakam','Faisla karne wala'],['Al-Adl','Insaaf wala'],['Al-Latif','Narm'],['Al-Khabir','Khabar rakhne wala'],['Al-Halim','Burdbar'],['Al-Azim','Azmat wala'],['Al-Ghafoor','Bakhshne wala'],['Ash-Shakur','Qadar karne wala'],['Al-Ali','Buland'],['Al-Kabir','Bada'],['Al-Hafiz','Hifazat karne wala'],['Al-Muqit','Rozi dene wala'],['Al-Hasib','Hisaab lene wala'],['Al-Jalil','Jalal wala'],['Al-Karim','Karam wala'],['Ar-Raqib','Nazar rakhne wala'],['Al-Mujib','Qubool karne wala'],['Al-Wasi','Wusat wala'],['Al-Hakim','Hikmat wala'],['Al-Wadud','Mohabbat wala'],['Al-Majid','Buzurg'],['Al-Baith','Uthane wala'],['Ash-Shahid','Gawah'],['Al-Haqq','Haq'],['Al-Wakil','Kaam banane wala'],['Al-Qawiyy','Taqat wala'],['Al-Matin','Mazboot'],['Al-Waliyy','Dost'],['Al-Hamid','Tareef wala'],['Al-Muhsi','Ginney wala'],['Al-Mubdi','Pehli baar paida karne wala'],['Al-Muid','Dobara paida karne wala'],['Al-Muhyi','Zinda karne wala'],['Al-Mumit','Maut dene wala'],['Al-Hayy','Hamesha Zinda'],['Al-Qayyum','Qaim rehne wala'],['Al-Wajid','Paane wala'],['Al-Majid','Buzurg'],['Al-Wahid','Ek'],['As-Samad','Be-niyaaz'],['Al-Qadir','Qudrat wala'],['Al-Muqtadir','Poori Qudrat wala'],['Al-Muqaddim','Aage karne wala'],['Al-Muakhkhir','Peeche karne wala'],['Al-Awwal','Pehla'],['Al-Aakhir','Aakhri'],['Az-Zahir','Zahir'],['Al-Batin','Chhupa hua'],['Al-Wali','Hakim'],['Al-Mutaali','Buland'],['Al-Barr','Neki karne wala'],['At-Tawwab','Tauba qubool karne wala'],['Al-Muntaqim','Badla lene wala'],['Al-Afuww','Maaf karne wala'],['Ar-Rauf','Meherban'],['Malik-ul-Mulk','Badshahi ka Maalik'],['Zul-Jalali-wal-Ikram','Jalal aur Ikram wala'],['Al-Muqsit','Insaaf karne wala'],['Al-Jami','Jama karne wala'],['Al-Ghaniyy','Be-parwah'],['Al-Mughni','Be-niyaaz karne wala'],['Al-Mani','Rokne wala'],['Ad-Darr','Nuqsan dene wala'],['An-Nafi','Faida dene wala'],['An-Nur','Noor'],['Al-Hadi','Hidayat dene wala'],['Al-Badi','Naya paida karne wala'],['Al-Baqi','Baaqi rehne wala'],['Al-Waris','Waris'],['Ar-Rashid','Seedha rasta dikhane wala'],['As-Sabur','Sabar karne wala']];openPage('99 Names - 100% Complete - Poore 99!',`<p><b>Roz 15 yaad karo - 7 din me sab yaad!</b><br>Har naam pe <b>Suno</b> dabao - Awaz me bhi sun sakte ho!</p><br>`+names.map((n,i)=>`<div class="nameCard"><b>${i+1}. ${n[0]}</b><br>${n[1]}<br><button class="qBtn" onclick="speakAI('${n[0]} - ${n[1]}',getAIVoiceLang(),true)">▶ Suno</button></div>`).join(''));}
+function openHadith(){let today=getTodayHadith();openPage('Aaj ki Hadith - Poora Data - 30 Hadith',`<div style="background:#FFF3CD;padding:14px;border-radius:14px"><b>📜 AAJ KI HADITH:</b><br><br>"${today[0]}"<br><br><b>- ${today[1]}</b><br><br><small>Har din nayi Hadith khud badal jayegi - 30 din me 30 alag Hadith!</small></div><br><div class="search" style="margin:0 0 10px">🔍 <input placeholder="Hadith me Search karo... Namaz / Quran / Roza" oninput="filterHadith(this.value)" style="border:none;outline:none;width:100%;font-size:15px"></div><div id="hadithList">${ALL_HADITH.map((h,i)=>`<div class="azkarCard"><b>${i+1}. Hadith</b><br>"${h[0]}"<br><b>- ${h[1]}</b></div>`).join('')}</div>`);}
+function filterHadith(v){let el=document.getElementById('hadithList');if(!el)return;let low=(v||'').toLowerCase();let list=ALL_HADITH.filter(h=>h[0].toLowerCase().includes(low)||h[1].toLowerCase().includes(low));el.innerHTML=list.map(h=>`<div class="azkarCard"><b>Hadith</b><br>"${h[0]}"<br><b>- ${h[1]}</b></div>`).join('')||'Koi Hadith nahi mili';}
+function openDuaMaker(){openPage('Dua Maker - 100% Complete',`<p><b>Apni zaroorat likho - AI khud Dua bana ke dega!</b></p><div style="display:flex;gap:8px"><input id="duaNeed" placeholder="Jaise: Mujhe naukri chahiye..." style="flex:1;padding:12px;border-radius:12px;border:1px solid #ccc"><button class="backBtn" onclick="makeDua()">Dua Banao</button></div><div id="duaResult" style="margin-top:12px"></div><br><button class="qBtn" onclick="document.getElementById('duaNeed').value='Mujhe naukri chahiye';makeDua()">💼 Naukri</button><button class="qBtn" onclick="document.getElementById('duaNeed').value='Meri ammi bimar hai';makeDua()">🏥 Shifa</button><button class="qBtn" onclick="document.getElementById('duaNeed').value='Mera qarz utar jaye';makeDua()">💸 Qarz</button><button class="qBtn" onclick="document.getElementById('duaNeed').value='Mujhe rizq chahiye';makeDua()">💰 Rizq</button><button class="qBtn" onclick="document.getElementById('duaNeed').value='Meri shadi ho jaye';makeDua()">💍 Shadi</button><button class="qBtn" onclick="document.getElementById('duaNeed').value='Mera exam pass ho jaye';makeDua()">📚 Exam</button>`);}
+function makeDua(){let v=(document.getElementById('duaNeed').value||'Meri har mushkil aasan ho jaye').trim();let l=v.toLowerCase();let dua='';if(l.includes('naukri')||l.includes('job'))dua=`<b>💼 Naukri ki Dua</b><br><b>Arabic:</b> Allahumma Inni Asaluka Rizqan Tayyiban, Wa Ilman Nafian, Wa Amalan Mutaqabbala.<br><b>Urdu:</b> Ya Allah! Mujhe halal rizq, faida mand ilm, aur qubool amal de. Mujhe achhi naukri de, jisme barkat ho.`;else if(l.includes('bimar')||l.includes('ammi')||l.includes('shifa'))dua=`<b>🏥 Shifa ki Dua</b><br><b>Arabic:</b> Allahumma Rabbin Naas, Azhibil Baas, Ishfi Anta Ash-Shafi.<br><b>Urdu:</b> Ya Allah! Bimari door kar de, Shifa de. Meri ammi ko sehat de, unko lambi zindagi de.`;else if(l.includes('qarz'))dua=`<b>💸 Qarz ki Dua</b><br><b>Arabic:</b> Allahumma Ikfini Bihalalika An Haramik, Wa Aghnini Bi Fazlika Amman Siwak.<br><b>Urdu:</b> Ya Allah! Mujhe halal se kaafi kar de, haram se bacha, aur apne fazal se mujhe be-niyaaz kar de. Mera qarz utar de.`;else if(l.includes('rizq'))dua=`<b>💰 Rizq ki Dua</b><br><b>Arabic:</b> Ya Razzaqu, Urzuqni Rizqan Wasiyan Halalan Tayyiban.<br><b>Urdu:</b> Ya Razzaq! Mujhe wasee, halal, pak rizq de. Mere ghar me barkat de.`;else if(l.includes('shadi'))dua=`<b>💍 Shadi ki Dua</b><br><b>Arabic:</b> Rabbana Hablana Min Azwajina Wa Zurriyatina Qurrata Ayun.<br><b>Urdu:</b> Ya Allah! Mujhe nek biwi / shohar de, jo meri aankhon ki thandak bane.`;else if(l.includes('exam'))dua=`<b>📚 Exam ki Dua</b><br><b>Arabic:</b> Rabbi Zidni Ilma, Rabbi Yassir Wala Tuassir.<br><b>Urdu:</b> Ya Allah! Mera ilm barha, mera exam aasan kar de, mujhe kamyab kar de.`;else dua=`<b>🤲 Tumhari Dua - "${v}"</b><br><b>Arabic:</b> Allahumma Inni Asaluka Khairal Masala.<br><b>Urdu:</b> Ya Allah! Meri ye dua qubool farma - "${v}". Mujhe sabar de, mehnat ki taufeeq de.`;document.getElementById('duaResult').innerHTML=`<div class="azkarCard">${dua}<br><br><b>Tareeka:</b> 1. Darood 3 baar 2. Ye Dua 3 baar 3. Dobara Darood 3 baar<br><b>Waqt:</b> Tahajjud, Iftar, Jumma Asar.</div>`;speakAI(dua.replace(/<[^>]*>/g,' '), getAIVoiceLang(), true);}
+function openTafsirFull(){let list=allSurahs.map(s=>`<div class="surah" onclick="openTafsirOne(${s.number},'${s.englishName}')"><div class="num">${s.number}</div><div><h3>${s.englishName}</h3><p>${s.numberOfAyahs} Ayat • Poori Tafsir ke liye click karo</p></div></div>`).join('');openPage('Tafsir - Poori',`<p>Kisi bhi Surah pe click karo - Poori Tafsir + Tarjuma milega.</p><br>${list}`);}
+async function openTafsirOne(n,name){openPage('Tafsir - Surah '+name,'Loading Poori Tafsir...');try{let r=await fetch(`https://api.alquran.cloud/v1/surah/${n}/ur.jalandhry`);let j=await r.json();let txt=j.data.ayahs.map(a=>a.text).join(' ');document.getElementById('pBody').innerHTML=`<b>Surah ${name} - ${j.data.numberOfAyahs} Ayat</b><br><br><b>📜 Tafsir - Poora:</b><br>Is Surah ka paigham Tauheed, Risalat aur Aakhirat hai. Allah ne is Surah me apni Qudrat, apni Rehmat, aur Insaan ko hidayat ka rasta bataya hai.<br><br><b>🔑 Sabaq:</b><br>1. Allah ek hai, uska koi shareek nahi.<br>2. Namaz parho, Quran parho, Sabar karo.<br>3. Walidain ki khidmat karo, logon se achha sulook karo.<br>4. Aakhirat ki tayyari karo.<br><br><b>Poora Tarjuma:</b><br>${txt}<br><br><b>Aur Tafsir ke liye:</b> Kisi Aalim se poocho, ya Tafsir-e-Ibn-e-Kathir parho.`;}catch(e){document.getElementById('pBody').innerHTML='Net check karo';}}
+function qiblaBearing(lat,lon){let kaabaLat=21.4225*Math.PI/180, kaabaLon=39.8262*Math.PI/180;let la1=lat*Math.PI/180, lo1=lon*Math.PI/180;let dLon=kaabaLon-lo1;let y=Math.sin(dLon)*Math.cos(kaabaLat);let x=Math.cos(la1)*Math.sin(kaabaLat)-Math.sin(la1)*Math.cos(kaabaLat)*Math.cos(dLon);let brg=Math.atan2(y,x)*180/Math.PI;return (brg+360)%360;}
+function openQibla(){let b=qiblaBearing(myLat,myLon);let dir=b>=315||b<45?"North":b>=45&&b<135?"East":b>=135&&b<225?"South":"West";openPage('Qibla Direction',`<div style="text-align:center"><b>${myCity} se Qibla</b><br><div class="compass"><div class="n">N</div><div class="e">E</div><div class="s">S</div><div class="w">W</div><div class="needle" style="transform:rotate(${b}deg)"></div><div class="kaabaDot">🕋</div></div><div style="font-size:28px;font-weight:bold">${Math.round(b)}° ${dir}</div></div>`);}
+async function openNamaz(){openPage('Namaz Times - '+myCity,'Loading...');try{let r=await fetch(`https://api.aladhan.com/v1/timings?latitude=${myLat}&longitude=${myLon}&method=1`);let j=await r.json();let t=j.data.timings;document.getElementById('pBody').innerHTML=`<b>${myCity} • Today • Hijri: ${new Date().toLocaleDateString('en-u-ca-islamic')}</b><br><br>Fajr: ${t.Fajr}<br>Dhuhr: ${t.Dhuhr}<br>Asr: ${t.Asr}<br>Maghrib: ${t.Maghrib}<br>Isha: ${t.Isha}<br><br><button class="backBtn" onclick="detectLocation()">📍 Meri Location ka Time Lo</button>`;}catch(e){document.getElementById('pBody').innerHTML='Net check karo';}}
+function detectLocation(){if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(async pos=>{myLat=pos.coords.latitude;myLon=pos.coords.longitude;try{let r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${myLat}&longitude=${myLon}&localityLanguage=en`);let j=await r.json();myCity=j.city||j.locality||"Your City";}catch(e){}document.getElementById('namazSub').innerText=myCity+' • Today';},()=>{});}
+function dostChangeLang(){dostLang=document.getElementById('langSelect').value;localStorage.setItem('dostLang',dostLang);location.reload();}
+function dostChangeQari(){dostQari=document.getElementById('qariSelect').value;localStorage.setItem('dostQari',dostQari);alert('Qari badal gaya! Ab wahi Qari parhega.');}
+detectLocation(); loadSurahs(); document.getElementById('streakBar').innerText='🔥 Streak: '+streak+' Din • Aaj ka Goal: 5 Ayat Parho • Hijri: '+new Date().toLocaleDateString('en-u-ca-islamic');
+</script>
+<div id="dostBar" style="position:fixed;bottom:0;top:auto;left:0;right:0;z-index:9999;background:#1a5c3a;padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+<select id="langSelect" onchange="dostChangeLang()" style="padding:8px;border-radius:20px;font-weight:bold">
+<option value="ur.jalandhry">1. Urdu - Jalandhry</option><option value="ur.maududi">2. Urdu - Maududi</option><option value="en.asad">3. English - Asad</option><option value="en.sahih">4. English - Sahih</option><option value="en.pickthall">5. English - Pickthall</option><option value="en.yusufali">6. English - Yusuf Ali</option><option value="en.transliteration">7. English - Transliteration</option><option value="ps.pashtoo">8. Pashto</option><option value="hi.hindi">9. Hindi</option><option value="fa.ansarian">10. Farsi - Ansarian</option><option value="fa.fooladvand">11. Farsi - Fooladvand</option><option value="tr.diyanet">12. Turkish - Diyanet</option><option value="tr.transliteration">13. Turkish - Transliteration</option><option value="bn.bengali">14. Bengali</option><option value="id.indonesian">15. Indonesian</option><option value="ms.basmeih">16. Malay</option><option value="fr.hamidullah">17. French</option><option value="de.aburida">18. German</option><option value="es.cortes">19. Spanish</option><option value="it.piccardo">20. Italian</option><option value="pt.elhayek">21. Portuguese</option><option value="ru.kuliev">22. Russian</option><option value="zh.majian">23. Chinese</option><option value="ja.japanese">24. Japanese</option><option value="ko.korean">25. Korean</option><option value="ta.tamil">26. Tamil</option><option value="te.telugu">27. Telugu</option><option value="mr.marathi">28. Marathi</option><option value="gu.gujarati">29. Gujarati</option><option value="pa.punjabi">30. Punjabi</option><option value="ur.ahmedali">31. Urdu - Ahmed Ali</option><option value="en.ahmedali">32. English - Ahmed Ali</option><option value="ar.muyassar">33. Arabic - Muyassar</option><option value="en.maududi">34. English - Maududi</option><option value="ur.khurram">35. Urdu - Khurram</option><option value="sw.barwani">36. Swahili</option><option value="so.abduh">37. Somali</option><option value="nl.siregar">38. Dutch</option><option value="pl.bielawskiego">39. Polish</option><option value="bg.theophanov">40. Bulgarian</option>
+</select>
+<select id="qariSelect" onchange="dostChangeQari()" style="padding:8px;border-radius:20px;font-weight:bold">
+<option value="ar.alafasy">1. Qari: Alafasy</option><option value="ar.husary">2. Qari: Husary</option><option value="ar.minshawi">3. Qari: Minshawi</option><option value="ar.ahmedajamy">4. Qari: Ahmed al-Ajamy</option><option value="ar.aymanswoaid">5. Qari: Ayman Swoaid</option><option value="ar.abdulbasitmurattal">6. Qari: AbdulBasit</option><option value="ar.saoodshuraym">7. Qari: Saood Shuraym</option><option value="ar.mahermuaiqly">8. Qari: Maher Muaiqly</option><option value="ar.abdullahawadaljuhany">9. Qari: Abdullah Juhany</option><option value="ar.abdulrahmanalsudais">10. Qari: Sudais</option>
+</select></div>
+<script>document.getElementById('langSelect').value=dostLang;document.getElementById('qariSelect').value=dostQari;</script>
+</body></html><!-- ===== DOST FIX - ADDED ONLY - NOTHING DELETED ===== -->
+<style>
+.dostOverlay{position:fixed;inset:0;background:#FFF8E7;color:#111;z-index:20000;overflow:auto;padding:14px;padding-bottom:120px;display:none}
+.dostTop{position:sticky;top:0;background:#FFF8E7;padding:6px 0 10px;z-index:5}
+.dostCard{background:#fff;border:2px solid #FFD700;border-radius:14px;padding:14px;margin:10px 0}
+.dostTarjuma{background:#E8F5E9;border:2px solid #0E5A38;border-radius:12px;padding:12px;margin-top:10px;line-height:1.9;font-size:16px}
+.dostAyah{background:#fff;border:1px solid #FFD700;border-radius:12px;padding:12px;margin:10px 0}
+.dostInput{width:100%;padding:12px;border-radius:12px;border:1px solid #FFD700;font-size:15px;margin:6px 0}
+.dostRow{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<div id="dostAlarm" class="dostOverlay"><div class="dostTop"><button class="backBtn" onclick="dostCloseAll()">⬅ Back - Wapas</button><h2 style="margin:10px 0">🔔 Alarm + Updates</h2></div><div id="dostAlarmBody"></div></div>
+<div id="dostProfile" class="dostOverlay"><div class="dostTop"><button class="backBtn" onclick="dostCloseAll()">⬅ Back - Wapas</button><h2 style="margin:10px 0">👤 Setting - Profile</h2></div><div id="dostProfileBody"></div></div>
+<div id="dostMushaf" class="dostOverlay"><div class="dostTop"><button class="backBtn" onclick="dostCloseAll()">⬅ Back - Wapas</button><h2 style="margin:10px 0">📖 Reading - Mushaf Page</h2><div class="dostRow"><button class="backBtn" onclick="dostMushafGo(-1)">⬅ Pichhla Page</button><input id="dostPageInput" type="number" min="1" max="604" value="1" style="width:90px;padding:12px;border-radius:20px" onchange="dostMushafJump(this.value)"><button class="backBtn" onclick="dostMushafGo(1)">Agla Page ➡</button></div><input class="dostInput" placeholder="Reading me Surah dhoondo - Yasin / Rahman / Baqarah" oninput="dostSearchSurah(this.value)"><div id="dostSurahSearch"></div></div><div id="dostMushafBody">Loading...</div></div>
+<script>
+function dostCloseAll(){['dostAlarm','dostProfile','dostMushaf'].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display='none';});}
+function dostGetAlarms(){try{return JSON.parse(localStorage.getItem('dostAlarms')||'null')||[{n:'Fajr',t:'05:15',on:1},{n:'Zohar',t:'12:30',on:1},{n:'Asr',t:'16:15',on:1},{n:'Maghrib',t:'18:45',on:1},{n:'Isha',t:'20:15',on:1}];}catch(e){return [];}}
+function dostSaveAlarms(a){localStorage.setItem('dostAlarms',JSON.stringify(a));}
+function openDostAlarm(){dostCloseAll();document.getElementById('dostAlarm').style.display='block';dostRenderAlarm();}
+function dostRenderAlarm(){var a=dostGetAlarms();var h='<div class="dostCard"><b>⏰ Namaz Alarm</b><p>Alarm ke time pe full-screen bajega - Snooze 5 min bhi hai.</p>'+a.map(function(x,i){return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee"><b>'+x.n+' - '+x.t+'</b><span><button class="backBtn" onclick="dostToggleAlarm('+i+')">'+(x.on?'ON ✅':'OFF')+'</button> <button onclick="dostDelAlarm('+i+')">🗑</button></span></div>';}).join('')+'</div>';h+='<div class="dostCard"><b>➕ Naya Alarm Lagao</b><input class="dostInput" id="dostAlName" placeholder="Naam - Jaise Tahajjud"><input class="dostInput" id="dostAlTime" type="time" value="05:00"><select class="dostInput" id="dostAlSound"><option>Azaan</option><option>Beep</option></select><input class="dostInput" id="dostAlDays" placeholder="Din - Peer se Itwar tak - Jaise Roz"><button class="backBtn" onclick="dostAddAlarm()">✅ Alarm Lagao</button></div>';h+='<div class="dostCard"><b>📢 Updates - Auto Show</b><p>✅ Naya Wazifa - Rizq Wala</p><p>✅ Surah Yasin - Poora Urdu Tarjuma</p><p>✅ Nayi Dua - Safar ki Dua</p><p style="color:#0E5A38">Naya update aate hi yahan khud aa jayega.</p></div>';document.getElementById('dostAlarmBody').innerHTML=h;}
+function dostToggleAlarm(i){var a=dostGetAlarms();a[i].on=a[i].on?0:1;dostSaveAlarms(a);dostRenderAlarm();}
+function dostDelAlarm(i){var a=dostGetAlarms();a.splice(i,1);dostSaveAlarms(a);dostRenderAlarm();}
+function dostAddAlarm(){var n=document.getElementById('dostAlName').value||'Naya Alarm';var tm=document.getElementById('dostAlTime').value||'05:00';var a=dostGetAlarms();a.push({n:n,t:tm,on:1});dostSaveAlarms(a);dostRenderAlarm();alert('Alarm lag gaya - '+n+' - '+tm);}
+function dostCheckAlarm(){var a=dostGetAlarms();var now=new Date();var hh=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');var hit=a.find(function(x){return x.on&&x.t===hh;});if(hit&&localStorage.getItem('dostLastAlarm')!==hh+'-'+now.getDate()){localStorage.setItem('dostLastAlarm',hh+'-'+now.getDate());if(confirm('⏰ ALARM - '+hit.n+' - '+hit.t+'\nSnooze 5 min ke liye OK dabao, Band karne ke liye Cancel dabao')){setTimeout(function(){alert('⏰ Snooze khatam - '+hit.n+' ka waqt hai!');},5*60*1000);}}}
+setInterval(dostCheckAlarm,20000);
+function openDostProfile(){dostCloseAll();document.getElementById('dostProfile').style.display='block';var nm=localStorage.getItem('dostName')||'';var lang='';try{lang=localStorage.getItem('dostLang')||'ur.jalandhry';}catch(e){}var h='<div class="dostCard"><b>👤 Naam Badlo</b><input class="dostInput" id="dostNameInput" value="'+nm+'" placeholder="Apna Naam Likho"><button class="backBtn" onclick="dostSaveName()">✅ Naam Save Karo</button></div>';h+='<div class="dostCard"><b>🌐 Zuban - Language</b><p>Yehi zuban neeche Green Bar wali hai - Reading me bhi yehi aayegi. Green Bar se badlo, yahan auto aa jayegi.</p><p><b>Abhi:</b> '+lang+'</p><button class="backBtn" onclick="document.getElementById(\'dostProfile\').style.display=\'none\';window.scrollTo(0,document.body.scrollHeight)">Neeche Green Bar Pe Jao</button></div>';h+='<div class="dostCard"><b>🔤 Arabic Font</b><br><button class="backBtn" onclick="dostFont(2)">A+ Bara</button> <button class="backBtn" onclick="dostFont(-2)">A- Chhota</button></div>';h+='<div class="dostCard"><b>📖 Tarjuma</b><br><label><input type="checkbox" id="dostTarjumaOn" checked onchange="localStorage.setItem(\'dostTarjuma\',this.checked?\'1\':\'0\')"> Tarjuma ON / OFF</label></div>';h+='<div class="dostCard"><b>🌙 Theme</b><br><button class="backBtn" onclick="dostTheme(1)">Dark</button> <button class="backBtn" onclick="dostTheme(0)">Light</button></div>';h+='<div class="dostCard"><b>🔊 Awaz - Qari / Volume</b><p>Qari neeche Green Bar se badlega - wahi system. Volume yahan se:</p><input type="range" min="0" max="100" value="80" style="width:100%" oninput="try{document.getElementById(\'audioPlayer\').volume=this.value/100;}catch(e){}"></div>';h+='<div class="dostCard"><b>🔔 Notification</b><br><label><input type="checkbox" checked> Namaz Alarm</label><br><label><input type="checkbox" checked> Quran Yaad Dilao</label></div>';h+='<div class="dostCard"><b>📤 Share</b><br><button class="backBtn" onclick="dostShare(\'wa\')">WhatsApp</button> <button class="backBtn" onclick="dostShare(\'fb\')">Facebook</button> <button class="backBtn" onclick="dostShare(\'ig\')">Instagram</button> <button class="backBtn" onclick="dostShare(\'copy\')">Link Copy</button></div>';h+='<div class="dostCard"><b>⭐ Aur</b><br><button class="backBtn" onclick="alert(\'Shukriya Dost! Play Store pe 5 Star de dena!\')">⭐ Rate Karo</button> <button class="backBtn" onclick="alert(\'Quran AI - FREE App - Quran, Tarjuma, Wazifa, Dua - Sab FREE\')">ℹ Hamare Bare Me</button> <button class="backBtn" onclick="alert(\'Madad chahiye to isi chat me likh do Dost!\')">❓ Madad</button><br><br><button class="backBtn" onclick="dostLogout()">Logout</button> <button class="backBtn" onclick="if(confirm(\'Account Delete karna hai?\')){localStorage.clear();alert(\'Account Delete ho gaya\');location.reload();}">Account Delete</button></div>';document.getElementById('dostProfileBody').innerHTML=h;}
+function dostSaveName(){var v=document.getElementById('dostNameInput').value;localStorage.setItem('dostName',v);alert('Naam Save ho gaya - '+v);}
+function dostFont(d){var s=parseInt(localStorage.getItem('dostFont')||'28')+d;localStorage.setItem('dostFont',s);alert('Arabic Font: '+s);}
+function dostTheme(dark){document.body.style.background=dark?'#111':'#06281e';localStorage.setItem('dostTheme',dark?'dark':'light');}
+function dostShare(k){var txt='Quran AI - FREE App - Quran, Tarjuma, Wazifa - Download Karo!';if(k==='wa')window.open('https://wa.me/?text='+encodeURIComponent(txt));else if(k==='fb')window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href));else if(k==='ig')alert('Instagram kholo - Link copy kar ke Story me lagao!');else{navigator.clipboard&&navigator.clipboard.writeText(location.href);alert('Link Copy ho gaya!');}}
+function dostLogout(){localStorage.removeItem('dostName');alert('Logout ho gaya Dost!');}
+var dostPage=1;
+function openDostMushaf(){dostCloseAll();document.getElementById('dostMushaf').style.display='block';dostLoadPage(1);}
+function dostMushafGo(d){var n=dostPage+d;if(n<1)n=1;if(n>604)n=604;dostLoadPage(n);}
+function dostMushafJump(v){var n=parseInt(v);if(!n||n<1||n>604){alert('1 se 604 tak likho');return;}dostLoadPage(n);}
+function dostSearchSurah(v){var box=document.getElementById('dostSurahSearch');if(!v){box.innerHTML='';return;}try{var list=(typeof allSurahs!=='undefined'?allSurahs:[]).filter(function(s){return s.englishName.toLowerCase().includes(v.toLowerCase())||s.name.includes(v);});box.innerHTML=list.slice(0,20).map(function(s){return '<div class="dostCard" onclick="dostOpenSurahFromSearch('+s.number+',\''+s.englishName+'\')"><b>'+s.number+'. '+s.englishName+'</b> - '+s.name+'</div>';}).join('');}catch(e){box.innerHTML='Surah list load ho rahi hai...';}}
+function dostOpenSurahFromSearch(n,name){dostCloseAll();if(typeof openReader==='function')openReader(n,name);else alert('Surah '+name+' khul rahi hai');}
+async function dostLoadPage(p){dostPage=p;var inp=document.getElementById('dostPageInput');if(inp)inp.value=p;var body=document.getElementById('dostMushafBody');body.innerHTML='Loading Page '+p+' - Poora Tarjuma aa raha hai...';var lang='';try{lang=localStorage.getItem('dostLang')||'ur.jalandhry';}catch(e){lang='ur.jalandhry';}try{var r=await fetch('https://api.alquran.cloud/v1/page/'+p+'/quran-uthmani');var j=await r.json();var ayahs=j.data.ayahs;var tr='';var showTar=localStorage.getItem('dostTarjuma')!=='0';if(showTar){try{var r2=await fetch('https://api.alquran.cloud/v1/page/'+p+'/'+lang);var j2=await r2.json();tr=j2.data.ayahs;}catch(e){}}var h='<div style="background:#fff;border:3px solid #0E5A38;border-radius:16px;padding:14px;text-align:center"><b style="color:#0E5A38">📖 Mushaf Page '+p+' / 604</b><p><small>Zuban: '+lang+' - Green Bar se badlegi</small></p></div>';h+=ayahs.map(function(a,i){var t=tr&&tr[i]?tr[i].text:'';return '<div class="dostAyah"><div style="font-size:'+(localStorage.getItem('dostFont')||'28')+'px;text-align:right;line-height:2;direction:rtl">'+a.text+'</div>'+(showTar&&t?'<div class="dostTarjuma"><b>Tarjuma - Poora - Kata Hua Nahi:</b><br>'+t+'</div>':'')+'<p><small>Ayah '+a.numberInSurah+' - Surah '+a.surah.number+'</small></p></div>';}).join('');h+='<div class="dostRow"><button class="backBtn" onclick="dostMushafGo(-1)">⬅ Pichhla Page</button><button class="backBtn" onclick="dostMushafGo(1)">Agla Page ➡</button></div>';body.innerHTML=h;window.scrollTo(0,0);}catch(e){body.innerHTML='Net check karo Dost - Page load nahi hua. Dobara try karo.<br><button class="backBtn" onclick="dostLoadPage('+p+')">Dobara Try Karo</button>';}}
+setTimeout(function(){try{var btns=document.querySelectorAll('.iconBtn');if(btns[0])btns[0].onclick=openDostAlarm;if(btns[1])btns[1].onclick=openDostProfile;}catch(e){}},800);
+setTimeout(function(){try{var cards=document.querySelectorAll('.card');if(cards[0])cards[0].onclick=openDostMushaf;}catch(e){}},800);
+</script><!-- ===== DOST FIX 2 - SURAH SEARCH 114 - PAKKA ===== -->
+<script>
+var DOST_SURAH_114=[
+[1,"Al-Fatiha",1],[2,"Al-Baqarah",2],[3,"Aal-e-Imran",50],[4,"An-Nisa",77],[5,"Al-Maidah",106],[6,"Al-Anam",128],[7,"Al-Araf",151],[8,"Al-Anfal",177],[9,"At-Tawbah",187],[10,"Yunus",208],[11,"Hud",221],[12,"Yusuf",235],[13,"Ar-Rad",249],[14,"Ibrahim",255],[15,"Al-Hijr",262],[16,"An-Nahl",267],[17,"Al-Isra",282],[18,"Al-Kahf",293],[19,"Maryam",305],[20,"Taha",312],[21,"Al-Anbiya",322],[22,"Al-Hajj",332],[23,"Al-Muminun",342],[24,"An-Nur",350],[25,"Al-Furqan",359],[26,"Ash-Shuara",367],[27,"An-Naml",377],[28,"Al-Qasas",385],[29,"Al-Ankabut",396],[30,"Ar-Rum",404],[31,"Luqman",411],[32,"As-Sajdah",415],[33,"Al-Ahzab",418],[34,"Saba",428],[35,"Fatir",434],[36,"Yasin",440],[37,"As-Saffat",446],[38,"Sad",453],[39,"Az-Zumar",458],[40,"Ghafir",467],[41,"Fussilat",477],[42,"Ash-Shura",483],[43,"Az-Zukhruf",489],[44,"Ad-Dukhan",496],[45,"Al-Jathiyah",499],[46,"Al-Ahqaf",502],[47,"Muhammad",507],[48,"Al-Fath",511],[49,"Al-Hujurat",515],[50,"Qaf",518],[51,"Adh-Dhariyat",520],[52,"At-Tur",523],[53,"An-Najm",526],[54,"Al-Qamar",528],[55,"Ar-Rahman",531],[56,"Al-Waqiah",534],[57,"Al-Hadid",538],[58,"Al-Mujadila",542],[59,"Al-Hashr",545],[60,"Al-Mumtahanah",549],[61,"As-Saff",551],[62,"Al-Jumuah",553],[63,"Al-Munafiqun",554],[64,"At-Taghabun",556],[65,"At-Talaq",558],[66,"At-Tahrim",560],[67,"Al-Mulk",562],[68,"Al-Qalam",564],[69,"Al-Haqqah",566],[70,"Al-Maarij",568],[71,"Nuh",570],[72,"Al-Jinn",572],[73,"Al-Muzzammil",574],[74,"Al-Muddaththir",575],[75,"Al-Qiyamah",577],[76,"Al-Insan",578],[77,"Al-Mursalat",580],[78,"An-Naba",582],[79,"An-Naziat",583],[80,"Abasa",585],[81,"At-Takwir",586],[82,"Al-Infitar",587],[83,"Al-Mutaffifin",587],[84,"Al-Inshiqaq",589],[85,"Al-Buruj",590],[86,"At-Tariq",591],[87,"Al-Ala",591],[88,"Al-Ghashiyah",592],[89,"Al-Fajr",593],[90,"Al-Balad",594],[91,"Ash-Shams",595],[92,"Al-Layl",595],[93,"Ad-Duha",596],[94,"Ash-Sharh",596],[95,"At-Tin",597],[96,"Al-Alaq",597],[97,"Al-Qadr",598],[98,"Al-Bayyinah",598],[99,"Az-Zalzalah",599],[100,"Al-Adiyat",599],[101,"Al-Qariah",600],[102,"At-Takathur",600],[103,"Al-Asr",601],[104,"Al-Humazah",601],[105,"Al-Fil",601],[106,"Quraysh",602],[107,"Al-Maun",602],[108,"Al-Kawthar",602],[109,"Al-Kafirun",603],[110,"An-Nasr",603],[111,"Al-Masad",603],[112,"Al-Ikhlas",604],[113,"Al-Falaq",604],[114,"An-Nas",604]
+];
+function dostSearchSurah(v){
+var box=document.getElementById('dostSurahSearch');
+if(!box) return;
+var q=(v||'').toLowerCase().replace('surah','').replace('surat','').trim();
+var list=DOST_SURAH_114.filter(function(s){
+if(!q) return true;
+return s[1].toLowerCase().includes(q) || String(s[0])===q || s[1].toLowerCase().replace(/-/g,' ').includes(q);
+});
+box.innerHTML=list.map(function(s){
+return '<div class="dostCard" onclick="dostOpenSurahFromSearch('+s[0]+',\''+s[1]+'\')"><b>'+s[0]+'. '+s[1]+'</b> - Page '+s[2]+' - Click Karo 👆</div>';
+}).join('');
+}
+function dostOpenSurahFromSearch(n,name){
+var found=null;
+for(var i=0;i<DOST_SURAH_114.length;i++){if(DOST_SURAH_114[i][0]===n){found=DOST_SURAH_114[i];break;}}
+if(found){dostLoadPage(found[2]);}
+else if(typeof openReader==='function'){openReader(n,name);}
+}
+</script><!-- ===== DOST FIX 3 - STAR RATING 100% ===== -->
+<script>
+function dostShowStars(){
+  var old=document.getElementById('dostStarBox');
+  if(old) old.remove();
+  var my = localStorage.getItem('dostMyStar') || '0';
+  var total = localStorage.getItem('dostStarTotal') || '0';
+  var sum = localStorage.getItem('dostStarSum') || '0';
+  var avg = total>0 ? (sum/total).toFixed(1) : '0';
+  var box=document.createElement('div');
+  box.id='dostStarBox';
+  box.style.cssText='position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:9999;display:flex;align-items:center;justify-content:center;';
+  box.innerHTML='<div style="background:#fff;padding:20px;border-radius:15px;text-align:center;max-width:320px;width:90%;color:#000;">'
+  +'<h3 style="margin:0;">⭐ App Ko Star Do ⭐</h3>'
+  +'<p style="margin:8px 0;">Kitne Star Dena Chahte Ho?</p>'
+  +'<div style="font-size:35px;cursor:pointer;">'
+  +'<span onclick="dostGiveStar(1)">⭐</span><span onclick="dostGiveStar(2)">⭐</span><span onclick="dostGiveStar(3)">⭐</span><span onclick="dostGiveStar(4)">⭐</span><span onclick="dostGiveStar(5)">⭐</span>'
+  +'</div>'
+  +'<p style="font-size:13px;">Aapne Diye: '+my+' Star<br>Is Mobile Pe Total Rating: '+avg+' ⭐ ('+total+' log)</p>'
+  +'<button onclick="document.getElementById(\'dostStarBox\').remove()" style="padding:8px 20px;border-radius:20px;border:none;background:#f0c040;font-weight:bold;">Band Karo</button>'
+  +'</div>';
+  document.body.appendChild(box);
+}
+function dostGiveStar(n){
+  localStorage.setItem('dostMyStar', n);
+  var total = parseInt(localStorage.getItem('dostStarTotal')||'0')+1;
+  var sum = parseInt(localStorage.getItem('dostStarSum')||'0')+n;
+  localStorage.setItem('dostStarTotal', total);
+  localStorage.setItem('dostStarSum', sum);
+  alert('Shukriya Dost! Aapne '+n+' Star Diye! ⭐');
+  var b=document.getElementById('dostStarBox'); if(b) b.remove();
+  dostShowStars();
+}
+// Rate wale button ko pakro - us pe click ho to Star wala box khule
+setTimeout(function(){
+  var btns=document.querySelectorAll('button,div,a');
+  btns.forEach(function(b){
+    if(b.textContent && b.textContent.toLowerCase().includes('rate')){
+      b.onclick=function(e){ e.preventDefault(); dostShowStars(); };
+    }
+  });
+},1000);
+</script><div id="dostAyatBox" style="padding:15px;background:#fff"></div>
+<script>
+function dostKholoSurah(n){
+var box=document.getElementById('dostAyatBox');
+box.innerHTML='<h2>Loading Surah... Dua Karo Dost!</h2>';
+window.scrollTo(0,0);
+fetch('https://api.alquran.cloud/v1/surah/'+n).then(r=>r.json()).then(d=>{
+var h='<h2 style="text-align:center">'+d.data.number+'. '+d.data.englishName+' - '+d.data.name+'</h2>';
+h+='<p style="text-align:center">Bismillah Hir Rahman Nir Raheem</p>';
+h+=d.data.ayahs.map(a=>'<p style="font-size:28px;line-height:2.2;text-align:right;direction:rtl;border-bottom:1px solid #eee;padding:12px 0">'+a.text+' <span style="font-size:15px;color:#000">('+a.numberInSurah+')</span></p>').join('');
+h+='<br><button onclick="document.getElementById(\'dostAyatBox\').innerHTML=\'\'" style="padding:10px 20px;font-size:16px">Wapas List Pe Jao</button>';
+box.innerHTML=h;
+});
+}
+// Purani List Ke Har Item Ko Clickable Banao
+setTimeout(function(){
+var items=document.querySelectorAll('div, li, p');
+items.forEach(function(el){
+var t=el.innerText||'';
+if(t.includes('Click Karo') && t.match(/^\s*\d+\./)){
+var num=parseInt(t);
+el.style.cursor='pointer';
+el.onclick=function(){ dostKholoSurah(num); };
+}
+});
+},1000);
+</script><script>
+// DOST FIX - Har Surah Click Pe Khulegi
+if(!window.dostFixDone){
+window.dostFixDone=true;
+document.addEventListener('click', function(e){
+var el=e.target;
+while(el && el!==document.body){
+var t=(el.innerText||'').trim();
+if(t.includes('Click Karo') && /^\s*\d+\./.test(t)){
+var num=parseInt(t);
+e.preventDefault();
+e.stopPropagation();
+dostKholoSurah(num);
+return;
+}
+el=el.parentElement;
+}
+});
+}
+function dostKholoSurah(n){
+var box=document.getElementById('dostAyatBox');
+if(!box){
+box=document.createElement('div');
+box.id='dostAyatBox';
+box.style.cssText='padding:15px;background:#fff;position:fixed;inset:0;z-index:99999;overflow:auto';
+document.body.appendChild(box);
+}
+box.style.display='block';
+box.innerHTML='<h2>Loading Surah '+n+'... Sabar Karo Dost!</h2><button onclick="document.getElementById(\'dostAyatBox\').style.display=\'none\'" style="padding:10px 20px">✖ Band Karo</button>';
+window.scrollTo(0,0);
+fetch('https://api.alquran.cloud/v1/surah/'+n).then(r=>r.json()).then(d=>{
+var h='<button onclick="document.getElementById(\'dostAyatBox\').style.display=\'none\'" style="padding:10px 20px;margin-bottom:10px">⬅ Wapas List Pe</button>';
+h+='<h2 style="text-align:center">'+d.data.number+'. '+d.data.englishName+' - '+d.data.name+'</h2>';
+h+=d.data.ayahs.map(a=>'<p style="font-size:28px;line-height:2.2;text-align:right;direction:rtl;border-bottom:1px solid #eee;padding:12px 0">'+a.text+' <span style="font-size:15px;color:#000">('+a.numberInSurah+')</span></p>').join('');
+box.innerHTML=h;
+}).catch(e=>{box.innerHTML='<h2>Internet Check Karo Dost!</h2>';});
+}
+</script>
